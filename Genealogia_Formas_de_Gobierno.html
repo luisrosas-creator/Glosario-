@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Genealogía de la teoría occidental de las formas de gobierno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Literata:ital,opsz,wght@0,7..72,300;0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fondo:#14161f; --panel:#1b1e2b; --linea:#2c3044;
+  --tinta:#d9d4c7; --tinta-suave:#a7a396; --gris:#8b8fa3;
+  --ambar:#d2a558; --ambar-tenue:#d2a55826;
+  --jade:#79b3a0; --jade-tenue:#79b3a026;
+  --mixto:#b5c078; --rojo-tenue:#c07a6e;
+  --max:46rem;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--fondo);color:var(--tinta);
+  font-family:"Literata",Georgia,serif;font-size:1.02rem;line-height:1.72;font-weight:300;
+  -webkit-font-smoothing:antialiased}
+::selection{background:var(--ambar);color:#14161f}
+
+/* portada */
+header.portada{max-width:var(--max);margin:0 auto;padding:4.2rem 1.4rem 2rem;
+  border-bottom:1px solid var(--linea)}
+header.portada .proyecto{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--gris);margin:0 0 1.3rem}
+header.portada h1.titulo{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;
+  font-size:clamp(2.6rem,8vw,4.6rem);line-height:1.02;margin:0 0 1.1rem;color:#efe9da}
+header.portada .subtitulo{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;
+  font-size:1.28rem;line-height:1.5;color:var(--tinta-suave);margin:0 0 1.1rem;max-width:40rem}
+header.portada .lemas{font-family:"IBM Plex Mono",monospace;font-size:.74rem;letter-spacing:.05em;
+  color:var(--ambar);margin:0;line-height:2}
+
+/* nota de lectura */
+.nota-lectura{max-width:var(--max);margin:0 auto;padding:2rem 1.4rem 0}
+.nota-lectura .caja{border:1px solid var(--linea);border-radius:6px;padding:1.3rem 1.5rem;
+  background:var(--panel);font-size:.93rem;color:var(--tinta-suave)}
+.nota-lectura .caja p{margin:.6rem 0}
+.nota-lectura .caja p:first-child{margin-top:0}
+.nota-lectura .caja p:last-child{margin-bottom:0}
+.nota-lectura strong{color:#ece6d6;font-weight:600}
+.hilo-c{color:var(--ambar);font-weight:600}
+.hilo-f{color:var(--jade);font-weight:600}
+.hilo-m{color:var(--mixto);font-weight:600}
+
+/* diagrama de la cadena */
+.cadena-w{max-width:var(--max);margin:0 auto;padding:2.4rem 1.4rem .6rem}
+.cadena-cab{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--gris);margin:0 0 .5rem}
+.cadena-leyenda{display:flex;flex-wrap:wrap;gap:1rem;margin:0 0 1.4rem;
+  font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.1em;color:var(--gris)}
+.cadena-leyenda i{display:inline-block;width:.55rem;height:.55rem;border-radius:1px;margin-right:.35rem}
+.lg-c i{background:var(--ambar)} .lg-f i{background:var(--jade)} .lg-m i{background:var(--mixto)}
+.cadena{position:relative;padding:0 0 0 1.6rem;margin:0}
+.cadena::before{content:"";position:absolute;left:.42rem;top:.6rem;bottom:.6rem;width:1.5px;
+  background:linear-gradient(180deg,var(--ambar),var(--jade),var(--mixto),var(--ambar),var(--jade));
+  opacity:.45}
+.cad-bloque{font-family:"IBM Plex Mono",monospace;font-size:.62rem;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--gris);margin:1.5rem 0 .5rem;position:relative}
+.cad-bloque:first-child{margin-top:0}
+.cad-item{position:relative;display:flex;align-items:baseline;flex-wrap:wrap;gap:.1rem .55rem;
+  width:100%;text-align:left;background:transparent;
+  border:1px solid var(--linea);border-radius:5px;padding:.5rem .8rem;margin:0 0 .45rem;
+  color:var(--tinta);font-family:inherit;cursor:pointer;transition:border-color .15s,background .15s}
+.cad-item::before{content:"";position:absolute;left:-1.4rem;top:50%;width:9px;height:9px;
+  border-radius:50%;transform:translateY(-50%);border:2px solid var(--fondo)}
+.cad-c::before{background:var(--ambar)} .cad-f::before{background:var(--jade)} .cad-m::before{background:var(--mixto)}
+.cad-c{border-left:3px solid var(--ambar)} .cad-f{border-left:3px solid var(--jade)}
+.cad-m{border-left:3px solid var(--mixto)}
+.cad-item:hover,.cad-item:focus{background:#1b1e2b;outline:none}
+.cad-c:hover,.cad-c:focus{border-color:var(--ambar)}
+.cad-f:hover,.cad-f:focus{border-color:var(--jade)}
+.cad-m:hover,.cad-m:focus{border-color:var(--mixto)}
+.cad-n{font-family:"IBM Plex Mono",monospace;font-size:.62rem;letter-spacing:.12em;color:var(--gris);
+  min-width:2.1rem;flex-shrink:0}
+.cad-t{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:1.08rem;color:#e9e3d4}
+.cad-o{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:.62rem;letter-spacing:.03em;
+  color:var(--gris);text-align:right}
+.cad-o em{font-style:italic;color:var(--tinta-suave)}
+.cad-o .a{color:var(--ambar)}
+.cad-f .cad-o .a{color:var(--jade)}
+.cad-m .cad-o .a{color:var(--mixto)}
+
+/* índice */
+nav.indice{max-width:var(--max);margin:0 auto;padding:2rem 1.4rem 1rem}
+nav.indice .indice-titulo{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--gris);margin:0 0 1.1rem;font-weight:500}
+nav.indice .indice-grupo{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.16em;
+  text-transform:uppercase;font-weight:500;margin:1.3rem 0 .55rem;color:var(--gris)}
+nav.indice ol.idx{margin:0;padding:0;list-style:none}
+nav.indice ol.idx li{margin:0 0 .45rem;font-size:.92rem}
+nav.indice ol.idx a{color:var(--tinta-suave);text-decoration:none;border-bottom:1px dotted var(--linea)}
+nav.indice ol.idx a:hover{color:var(--ambar);border-color:var(--ambar)}
+/* barra superior con buscador */
+.barra{position:sticky;top:0;z-index:40;background:#12141ceb;backdrop-filter:blur(9px);
+  border-bottom:1px solid var(--linea)}
+.barra .in{max-width:64rem;margin:0 auto;padding:.55rem 1.1rem;display:flex;gap:.7rem;
+  align-items:center;flex-wrap:wrap}
+.barra input{font-family:"IBM Plex Mono",monospace;font-size:.7rem;background:#1b1e2b;
+  color:var(--tinta-suave);border:1px solid var(--linea);border-radius:4px;padding:.42rem .6rem;
+  flex:1;min-width:9rem}
+.barra input:focus-visible{outline:2px solid var(--ambar);outline-offset:1px}
+.barra .cuenta{font-family:"IBM Plex Mono",monospace;font-size:.66rem;color:var(--gris);
+  min-width:3.2rem;text-align:center}
+.barra .rotulo-actual{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.1em;
+  color:var(--gris);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:14rem}
+.buscar-nav{display:inline-flex;align-items:center;gap:.35rem}
+.bnav{font-family:"IBM Plex Mono",monospace;font-size:.9rem;line-height:1;background:#1b1e2b;
+  color:var(--tinta-suave);border:1px solid var(--linea);border-radius:4px;padding:.32rem .5rem;
+  cursor:pointer;transition:all .12s}
+.bnav:hover:not(:disabled){color:var(--ambar);border-color:var(--ambar)}
+.bnav:disabled{opacity:.35;cursor:default}
+mark.hit{background:rgba(210,165,88,.22);color:inherit;border-radius:2px;scroll-margin-top:5rem}
+mark.hit.act{background:var(--ambar);color:#12141c;box-shadow:0 0 0 2px var(--ambar)}
+:target{scroll-margin-top:4.4rem}
+details.sec{scroll-margin-top:4.4rem}
+.bloque{scroll-margin-top:4rem}
+@media (max-width:600px){.barra .rotulo-actual{display:none}}
+
+/* bloques */
+.bloque{max-width:var(--max);margin:0 auto;padding:2.6rem 1.4rem 1rem}
+.bloque-cab{display:flex;align-items:baseline;gap:1rem;border-bottom:1px solid var(--linea);
+  padding-bottom:1rem;margin-bottom:1.2rem}
+.bloque-cab .marca{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.22em;
+  text-transform:uppercase}
+.bl-c .marca{color:var(--ambar)} .bl-f .marca{color:var(--jade)} .bl-m .marca{color:var(--mixto)}
+.bloque-cab h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:2rem;
+  margin:0;color:#efe9da}
+.bloque-intro{color:var(--tinta-suave);font-size:.96rem;margin:0 0 1.8rem}
+
+/* secciones */
+details.sec{border:1px solid var(--linea);border-radius:6px;background:var(--panel);
+  margin:0 0 1rem;overflow:hidden}
+details.sec[open]{background:#181b27}
+details.sec summary{list-style:none;cursor:pointer;padding:1.05rem 1.3rem;display:flex;
+  align-items:baseline;gap:.9rem;user-select:none}
+details.sec summary::-webkit-details-marker{display:none}
+details.sec summary:focus-visible{outline:2px solid var(--ambar);outline-offset:-2px}
+.sec-c summary{border-left:3px solid var(--ambar)}
+.sec-f summary{border-left:3px solid var(--jade)}
+.sec-m summary{border-left:3px solid var(--mixto)}
+.sec-n summary{border-left:3px solid var(--gris)}
+summary .num{font-family:"IBM Plex Mono",monospace;font-size:.72rem;color:var(--gris);min-width:2.6rem}
+summary .t{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:1.32rem;
+  line-height:1.25;color:#e9e3d4;flex:1}
+summary .chev{color:var(--gris);font-family:"IBM Plex Mono",monospace;font-size:.8rem;
+  transition:transform .2s ease}
+details[open] summary .chev{transform:rotate(90deg)}
+.cuerpo{padding:.4rem 1.4rem 1.6rem;border-top:1px solid var(--linea)}
+.cuerpo p{margin:.9rem 0}
+.cuerpo em{color:#e6dfcd}
+.cuerpo strong{font-weight:600;color:#ece6d6}
+
+/* ficha de identificación */
+.ficha{border:1px solid var(--linea);border-radius:5px;background:#12141c;margin:1.1rem 0 1.3rem;
+  padding:.3rem .95rem}
+.ficha .fila{display:flex;gap:1rem;padding:.62rem 0;border-bottom:1px dotted var(--linea);
+  font-size:.9rem;align-items:baseline}
+.ficha .fila:last-child{border-bottom:none}
+.ficha .et{font-family:"IBM Plex Mono",monospace;font-size:.6rem;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--gris);min-width:7.2rem;flex-shrink:0}
+.ficha .va{color:var(--tinta-suave);flex:1}
+.ficha .va em{color:#e6dfcd}
+@media (max-width:560px){
+  .ficha .fila{flex-direction:column;gap:.15rem}
+  .ficha .et{min-width:0}
+}
+
+/* momentos */
+.momento{font-family:"IBM Plex Mono",monospace;font-size:.66rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--gris);margin:2rem 0 .2rem;display:flex;align-items:center;gap:.55rem}
+.momento::before{content:"";width:.55rem;height:.55rem;border-radius:1px;display:inline-block}
+.m-1::before{background:var(--ambar)}
+.m-2::before{background:var(--mixto)}
+.m-3::before{background:var(--jade)}
+.m-4::before{background:var(--rojo-tenue)}
+
+/* esquemas */
+.esquema{border:1px solid var(--linea);border-radius:5px;background:#12141c;padding:.9rem 1rem;
+  margin:1.2rem 0}
+.esquema .rot{font-family:"IBM Plex Mono",monospace;font-size:.6rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--mixto);display:block;margin-bottom:.7rem}
+table.tb{width:100%;border-collapse:collapse;font-size:.88rem}
+table.tb th{font-family:"IBM Plex Mono",monospace;font-size:.6rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--gris);font-weight:500;text-align:left;
+  padding:.35rem .5rem;border-bottom:1px solid var(--linea)}
+table.tb td{padding:.45rem .5rem;border-bottom:1px dotted var(--linea);color:var(--tinta-suave);
+  vertical-align:top}
+table.tb tr:last-child td{border-bottom:none}
+table.tb td:first-child{font-family:"IBM Plex Mono",monospace;font-size:.7rem;color:var(--gris);
+  white-space:nowrap}
+.nota-t{font-family:"IBM Plex Mono",monospace;font-size:.62rem;color:var(--gris)}
+/* ciclo */
+.ciclo{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;margin:.3rem 0 .6rem}
+.ciclo span.paso{border:1px solid var(--linea);border-radius:3px;padding:.25rem .5rem;
+  font-size:.8rem;color:var(--tinta-suave);background:#171a24}
+.ciclo span.fl{color:var(--jade);font-family:"IBM Plex Mono",monospace;font-size:.75rem}
+.ciclo-pie{font-size:.85rem;color:var(--gris);margin:.5rem 0 0;font-style:italic}
+
+/* advertencia */
+.advertencia{border:1px solid var(--linea);border-left:3px solid var(--rojo-tenue);border-radius:4px;
+  padding:.8rem 1.1rem;margin:1.3rem 0;font-size:.92rem;color:var(--tinta-suave);background:#1d1a22}
+.advertencia .rotulo{font-family:"IBM Plex Mono",monospace;font-size:.64rem;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--rojo-tenue);display:block;margin-bottom:.3rem}
+
+/* términos y glosas */
+.cuerpo .termino,.cuerpo .gl{color:var(--tinta);font-style:normal;font-weight:700;
+  font-family:inherit;font-size:inherit;text-decoration:none}
+.cuerpo .termino{border-bottom:none}
+.gl{border-bottom:1px dotted rgba(210,165,88,.75);cursor:pointer}
+.gl:hover{border-bottom-color:var(--ambar)}
+.gl:focus-visible{outline:2px solid var(--ambar);outline-offset:2px}
+#tip{position:fixed;z-index:60;max-width:min(30rem,calc(100vw - 1.6rem));box-sizing:border-box;
+  background:#0f1119;border:1px solid var(--linea);border-left:3px solid var(--ambar);border-radius:5px;
+  padding:.7rem .9rem;font-family:"Literata",Georgia,serif;font-size:.86rem;line-height:1.5;
+  font-weight:300;color:var(--tinta);box-shadow:0 8px 28px #0009;opacity:0;pointer-events:none;
+  transition:opacity .12s ease;user-select:text}
+#tip.on{opacity:1;pointer-events:auto;cursor:text}
+#tip .lg{display:block;color:var(--gris);font-family:"IBM Plex Mono",monospace;font-size:.62rem;
+  letter-spacing:.16em;text-transform:uppercase;margin-bottom:.3rem}
+
+/* plegar */
+.plegar-w{display:flex;justify-content:flex-end;margin:1.4rem 0 .2rem}
+.plegar{font-family:"IBM Plex Mono",monospace;font-size:.95rem;line-height:1;font-weight:600;
+  background:transparent;color:var(--gris);border:1px solid var(--linea);border-radius:4px;
+  padding:.3rem .62rem;cursor:pointer;transition:all .14s ease}
+.plegar:hover{color:var(--ambar);border-color:var(--ambar);background:var(--ambar-tenue)}
+
+/* sinopsis */
+.sinopsis-w{overflow-x:auto;margin:1.2rem 0;-webkit-overflow-scrolling:touch}
+table.sin{width:100%;min-width:44rem;border-collapse:collapse;font-size:.84rem}
+table.sin th{font-family:"IBM Plex Mono",monospace;font-size:.58rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--gris);font-weight:500;text-align:left;padding:.5rem .6rem;
+  border-bottom:1px solid var(--linea);position:sticky;top:0;background:var(--fondo)}
+table.sin td{padding:.55rem .6rem;border-bottom:1px dotted var(--linea);color:var(--tinta-suave);
+  vertical-align:top}
+table.sin td:first-child{font-family:"Cormorant Garamond",Georgia,serif;font-size:1rem;
+  font-weight:600;color:#e9e3d4;white-space:nowrap}
+.scroll-aviso{font-family:"IBM Plex Mono",monospace;font-size:.6rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--gris);margin:0 0 .4rem}
+
+/* coda */
+ul.coda{list-style:none;margin:.6rem 0;padding:0}
+ul.coda li{display:flex;gap:1rem;padding:.6rem 0;border-bottom:1px dotted var(--linea);
+  font-size:.92rem;align-items:baseline}
+ul.coda li:last-child{border-bottom:none}
+ul.coda .f{font-family:"IBM Plex Mono",monospace;font-size:.68rem;color:var(--jade);
+  min-width:10rem;flex-shrink:0}
+
+/* bibliografía */
+.biblio h3.grupo{font-family:"IBM Plex Mono",monospace;font-size:.7rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--ambar);font-weight:500;margin:2rem 0 .7rem;
+  border-bottom:1px solid var(--linea);padding-bottom:.4rem}
+.biblio .entrada-b{display:flex;gap:.9rem;align-items:flex-start;padding:.7rem 0;
+  border-bottom:1px dotted var(--linea);font-size:.9rem;color:var(--tinta-suave)}
+.biblio .entrada-b:last-child{border-bottom:none}
+.tag{font-family:"IBM Plex Mono",monospace;font-size:.6rem;letter-spacing:.14em;padding:.18rem .45rem;
+  border-radius:3px;margin-top:.25rem;flex-shrink:0;white-space:nowrap;min-width:4.6rem;
+  text-align:center;box-sizing:border-box}
+.tag-f{border:1px solid var(--ambar);color:var(--ambar);background:var(--ambar-tenue)}
+.tag-l{border:1px solid var(--jade);color:var(--jade);background:var(--jade-tenue)}
+.vc{font-variant:small-caps;letter-spacing:.02em}
+
+/* pie */
+footer.colofon{max-width:var(--max);margin:0 auto;padding:2.5rem 1.4rem 4rem;
+  border-top:1px solid var(--linea);font-family:"IBM Plex Mono",monospace;font-size:.7rem;
+  letter-spacing:.14em;color:var(--gris);text-transform:uppercase}
+@media (max-width:600px){
+  header.portada{padding-top:3rem}
+  .cuerpo{padding:.3rem 1rem 1.3rem}
+  details.sec summary{padding:.95rem 1rem}
+  .cad-o{margin-left:0;flex-basis:100%;text-align:left;padding-left:2.65rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  summary .chev{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="barra"><div class="in">
+<span class="rotulo-actual" id="actual">La cadena</span>
+<input id="buscar" type="search" placeholder="Buscar en los catorce eslabones…" aria-label="Buscar en el documento">
+<span class="buscar-nav"><button type="button" id="bprev" class="bnav" aria-label="Coincidencia anterior" title="Anterior" disabled>←</button><span class="cuenta" id="cuenta"></span><button type="button" id="bnext" class="bnav" aria-label="Coincidencia siguiente" title="Siguiente" disabled>→</button></span>
+</div></div>
+<header class="portada" id="inicio">
+<p class="proyecto">Genealogía de los conceptos políticos · Cadena I</p>
+<h1 class="titulo">Genealogía de la teoría occidental de las formas de gobierno</h1>
+<p class="subtitulo">Catorce eslabones, de la deliberación de los persas a la sociología de la dominación: qué transmite cada uno, qué desplaza y qué se pierde en el camino.</p>
+<p class="lemas">isonomíā · politeía · anakýklōsis · genus quartum · legislator humanus · souveraineté · principe · dominación legítima</p>
+</header>
+<div class="nota-lectura"><div class="caja">
+<p>Lo que suele presentarse como una sola línea —Aristóteles, Polibio, Cicerón, Montesquieu— son en realidad <strong>dos hilos trenzados</strong>, y distinguirlos es la condición para entender la serie.</p>
+<p>El primero es el de la <span class="hilo-c">tipología</span>: clasificar los regímenes según quién manda y con qué título. Arranca en Heródoto, se ordena en Platón, recibe su criterio canónico en Aristóteles y es refundado sobre la soberanía por Bodino y Hobbes.</p>
+<p>El segundo es el del <span class="hilo-f">ciclo y la mezcla</span>: no clasificar sino explicar por qué toda forma se degrada y qué dispositivo lo retrasa. Nace en Polibio, se juridifica en Cicerón, vuelve con Maquiavelo y Harrington y desemboca en la separación de poderes.</p>
+<p>Algunos eslabones pertenecen a <span class="hilo-m">los dos a la vez</span>, y son los nudos de la serie. El color de cada sección indica a qué hilo pertenece.</p>
+<p>Cada eslabón se abre con una ficha de identificación —pensador, obra, apartados exactos y edición castellana de referencia— y se cierra con las dos preguntas que hacen cadena a la sucesión: <em>qué conserva</em> del eslabón anterior y <em>qué desplaza o rompe</em>. Las palabras con subrayado punteado abren su glosa; los recuadros rojos advierten de cautelas de transmisión, que en esta serie no son un detalle erudito: varios de los textos centrales circularon mutilados, tardíos o ausentes durante siglos.</p>
+</div></div>
+<div class="cadena-w">
+<p class="cadena-cab">La cadena de un vistazo</p>
+<div class="cadena-leyenda"><span class="lg-c"><i></i>Tipología</span><span class="lg-f"><i></i>Ciclo y mezcla</span><span class="lg-m"><i></i>Ambos hilos</span></div>
+<div class="cadena">
+<p class="cad-bloque">A · El umbral griego</p>
+<button type="button" class="cad-item cad-c" data-ir="e-01"><span class="cad-n">I</span><span class="cad-t">Heródoto</span><span class="cad-o"><em>Historias</em> · <span class="a">c. 430 a.C.</span></span></button>
+<button type="button" class="cad-item cad-c" data-ir="e-02"><span class="cad-n">II</span><span class="cad-t">Platón</span><span class="cad-o"><em>Político</em> · <span class="a">c. 360 a.C.</span></span></button>
+<button type="button" class="cad-item cad-c" data-ir="e-03"><span class="cad-n">III</span><span class="cad-t">Aristóteles</span><span class="cad-o"><em>Política</em> · <span class="a">c. 330 a.C.</span></span></button>
+<p class="cad-bloque">B · El giro helenístico-romano: el ciclo y la mezcla</p>
+<button type="button" class="cad-item cad-f" data-ir="e-04"><span class="cad-n">IV</span><span class="cad-t">Polibio</span><span class="cad-o"><em>Historias, VI</em> · <span class="a">c. 150 a.C.</span></span></button>
+<button type="button" class="cad-item cad-f" data-ir="e-05"><span class="cad-n">V</span><span class="cad-t">Cicerón</span><span class="cad-o"><em>De re publica</em> · <span class="a">51 a.C.</span></span></button>
+<p class="cad-bloque">C · El corte y la restitución</p>
+<button type="button" class="cad-item cad-m" data-ir="e-06"><span class="cad-n">VI</span><span class="cad-t">Moerbeke · Tomás · Marsilio</span><span class="cad-o"><em>Trad. lat. de la Política</em> · <span class="a">c. 1260</span></span></button>
+<button type="button" class="cad-item cad-f" data-ir="e-07"><span class="cad-n">VII</span><span class="cad-t">Maquiavelo</span><span class="cad-o"><em>Discursos</em> · <span class="a">1531</span></span></button>
+<p class="cad-bloque">D · La refundación soberanista</p>
+<button type="button" class="cad-item cad-c" data-ir="e-08"><span class="cad-n">VIII</span><span class="cad-t">Bodino</span><span class="cad-o"><em>Los seis libros de la República</em> · <span class="a">1576</span></span></button>
+<button type="button" class="cad-item cad-c" data-ir="e-09"><span class="cad-n">IX</span><span class="cad-t">Hobbes</span><span class="cad-o"><em>Leviatán</em> · <span class="a">1651</span></span></button>
+<button type="button" class="cad-item cad-f" data-ir="e-10"><span class="cad-n">X</span><span class="cad-t">Harrington</span><span class="cad-o"><em>Oceana</em> · <span class="a">1656</span></span></button>
+<p class="cad-bloque">E · El umbral moderno</p>
+<button type="button" class="cad-item cad-m" data-ir="e-11"><span class="cad-n">XI</span><span class="cad-t">Montesquieu</span><span class="cad-o"><em>Del espíritu de las leyes</em> · <span class="a">1748</span></span></button>
+<button type="button" class="cad-item cad-c" data-ir="e-12"><span class="cad-n">XII</span><span class="cad-t">Rousseau</span><span class="cad-o"><em>Del contrato social</em> · <span class="a">1762</span></span></button>
+<button type="button" class="cad-item cad-f" data-ir="e-13"><span class="cad-n">XIII</span><span class="cad-t">Madison</span><span class="cad-o"><em>El Federalista</em> · <span class="a">1787–88</span></span></button>
+<p class="cad-bloque">F · La disolución sociológica</p>
+<button type="button" class="cad-item cad-f" data-ir="e-14"><span class="cad-n">XIV</span><span class="cad-t">Weber</span><span class="cad-o"><em>Economía y sociedad</em> · <span class="a">1922</span></span></button>
+</div></div>
+<nav class="indice"><p class="indice-titulo">Índice</p>
+<p class="indice-grupo">A · El umbral griego</p><ol class="idx">
+<li><a href="#e-01">§ I · Heródoto y el debate persa: el acta de nacimiento del género</a></li>
+<li><a href="#e-02">§ II · Platón: la caída ordenada y el nacimiento de la tabla</a></li>
+<li><a href="#e-03">§ III · Aristóteles: el interés común y la disolución del número</a></li>
+</ol>
+<p class="indice-grupo">B · El giro helenístico-romano: el ciclo y la mezcla</p><ol class="idx">
+<li><a href="#e-04">§ IV · Polibio: la caída se cierra en rueda y aparece la mezcla</a></li>
+<li><a href="#e-05">§ V · Cicerón: la mezcla se juridifica y la república se define por el derecho</a></li>
+</ol>
+<p class="indice-grupo">C · El corte y la restitución</p><ol class="idx">
+<li><a href="#e-06">§ VI · El corte y la restitución: Moerbeke, Tomás de Aquino, Marsilio de Padua</a></li>
+<li><a href="#e-07">§ VII · Maquiavelo: el conducto de Polibio y el conflicto como fuente de libertad</a></li>
+</ol>
+<p class="indice-grupo">D · La refundación soberanista</p><ol class="idx">
+<li><a href="#e-08">§ VIII · Bodino: el criterio se traslada a la soberanía y la mezcla se declara imposible</a></li>
+<li><a href="#e-09">§ IX · Hobbes: la supresión de las formas desviadas</a></li>
+<li><a href="#e-10">§ X · Harrington: la mezcla restituida sobre una base material</a></li>
+</ol>
+<p class="indice-grupo">E · El umbral moderno</p><ol class="idx">
+<li><a href="#e-11">§ XI · Montesquieu: la naturaleza, el principio y el despotismo como forma</a></li>
+<li><a href="#e-12">§ XII · Rousseau: la soberanía no tiene formas; el gobierno sí</a></li>
+<li><a href="#e-13">§ XIII · Madison y El Federalista: de la tipología a la ingeniería</a></li>
+</ol>
+<p class="indice-grupo">F · La disolución sociológica</p><ol class="idx">
+<li><a href="#e-14">§ XIV · Weber: de las formas de gobierno a los tipos de dominación</a></li>
+</ol>
+<p class="indice-grupo">Aparato</p><ol class="idx">
+<li><a href="#sinopsis">Cuadro sinóptico: el criterio de cada eslabón</a></li>
+<li><a href="#argumento">El argumento: de modo de ejercicio a casilla de clasificación</a></li>
+<li><a href="#coda">Coda: la casilla se vuelve escala</a></li>
+<li><a href="#fuentes">Fuentes y lecturas</a></li>
+</ol></nav>
+<section class="bloque bl-c">
+<div class="bloque-cab"><span class="marca">Bloque A</span><h2>El umbral griego</h2></div>
+<p class="bloque-intro">Nace el género: poner los regímenes en competencia, clasificarlos y descubrir que cada uno tiene un modo propio de corromperse.</p>
+<details class="sec sec-c" id="e-01" data-rot="I · Heródoto">
+<summary><span class="num">§ I</span><span class="t">Heródoto y el debate persa: el acta de nacimiento del género</span><span class="chev">›</span></summary>
+<div class="cuerpo">
+<div class="ficha"><div class="fila"><span class="et">Pensador</span><span class="va">Heródoto de Halicarnaso (c. 484 – c. 425 a.C.)</span></div><div class="fila"><span class="et">Obra</span><span class="va"><em>Historias</em>, libro III, capítulos 80–82 —el llamado «debate persa» o «diálogo de los conspiradores»—; redacción hacia 430–425 a.C.</span></div><div class="fila"><span class="et">Apartados clave</span><span class="va">III.80 (Otanes defiende la <span class='gl' data-g='ἰσονομία; ísos, ἴσος: igual; nómos, νόμος: ley, reparto. De ahí: igual reparto, igualdad ante la ley' data-l='griego' tabindex='0'>isonomíā</span>); III.81 (Megabizo, la oligarquía); III.82 (Darío, la monarquía); III.83 (Otanes se retira y obtiene la exención); VI.43.3 (Heródoto vuelve sobre la verosimilitud del episodio).</span></div><div class="fila"><span class="et">Edición de referencia</span><span class="va"><em>Historias</em>, trad. de Carlos Schrader, Madrid, Gredos (Biblioteca Clásica Gredos), 1977–1989, 5 vols.</span></div></div>
+<p class="momento m-1">Aportación</p>
+<p>Tres conspiradores persas deliberan, tras derrocar al mago usurpador, qué régimen conviene dar a Persia. El pasaje es la primera discusión comparada de formas de gobierno que se conserva, y funda el género entero: no describe un régimen ni elogia el propio, sino que <strong>los pone en competencia</strong> y hace que cada uno sea defendido y atacado con razones.</p>
+<p>El armazón que legará a toda la cadena está ya completo en tres páginas. Primero, la tríada por el número: uno, pocos, muchos. Segundo —y es lo decisivo—, cada orador no ataca al régimen rival por lo que es sino por <em>aquello en que se convierte</em>: la monarquía degenera en desmesura porque el poder sin rendición de cuentas corrompe aun al mejor de los hombres; la oligarquía, en facción violenta entre los pocos; el gobierno del pueblo, en incompetencia y en el ascenso de un protector que acaba haciéndose monarca. La idea de que <strong>cada forma tiene un modo propio de corromperse</strong> —de la que saldrán la caída platónica, el ciclo polibiano y la teoría de la corrupción de los principios— nace aquí.</p>
+<p>Conviene notar la palabra: lo que Otanes elogia no se llama todavía <span class='gl' data-g='δημοκρατία; dêmos, δῆμος: pueblo; krátos, κράτος: fuerza, poder, dominio' data-l='griego' tabindex='0'>dēmokratía</span> sino <span class='termino'>isonomía</span>, «el más hermoso de todos los nombres»: igualdad en el reparto y ante la ley, con cargos por sorteo, magistraturas sujetas a rendición de cuentas y deliberación en común. El vocabulario de la igualdad precede al vocabulario del poder del pueblo, y esa precedencia importa para todo lo que sigue.</p>
+<div class="esquema"><span class="rot">El esquema</span><table class="tb"><thead><tr><th>Titular</th><th>Nombre</th><th>Modo de corromperse</th></tr></thead><tbody><tr><td>Uno</td><td>Monarquía</td><td>Desmesura del que no rinde cuentas</td></tr><tr><td>Pocos</td><td>Oligarquía</td><td>Facción violenta entre los pocos</td></tr><tr><td>Muchos</td><td>Isonomía</td><td>Incompetencia y ascenso de un protector</td></tr></tbody></table></div>
+<p class="momento m-3">Qué desplaza o rompe</p>
+<p>No hay eslabón previo conservado. Lo que este inaugura es la operación misma: tratar la forma de gobierno como algo <em>elegible</em> y, por tanto, comparable.</p>
+<div class="advertencia"><span class="rotulo">Cautela documental</span>El propio Heródoto advierte dos veces (III.80.1 y VI.43.3) que muchos griegos no dieron crédito a que el debate hubiera ocurrido. El pasaje vale como documento del pensamiento político griego del siglo V —de los términos y los argumentos que ya circulaban en Atenas—, no como acta de una deliberación persa.</div>
+</div></details>
+<details class="sec sec-c" id="e-02" data-rot="II · Platón">
+<summary><span class="num">§ II</span><span class="t">Platón: la caída ordenada y el nacimiento de la tabla</span><span class="chev">›</span></summary>
+<div class="cuerpo">
+<div class="ficha"><div class="fila"><span class="et">Pensador</span><span class="va">Platón de Atenas (c. 427 – 347 a.C.)</span></div><div class="fila"><span class="et">Obra</span><span class="va"><em>República</em>, libros VIII–IX (hacia 375 a.C.) y <em>Político</em>, 291d–303b (hacia 360 a.C.); <em>Leyes</em>, libro III (última obra, inacabada a su muerte).</span></div><div class="fila"><span class="et">Apartados clave</span><span class="va"><em>República</em> 543a–576b (la secuencia degenerativa y el retrato del hombre correspondiente a cada régimen); <em>Político</em> 291d–292a (planteamiento del problema) y 300e–303b (la clasificación y su doble jerarquía); <em>Leyes</em> III 693d–702e (Persia y Atenas como excesos opuestos y la necesidad de mezclar monarquía y democracia).</span></div><div class="fila"><span class="et">Edición de referencia</span><span class="va"><em>Diálogos IV. República</em>, trad. de Conrado Eggers Lan, Madrid, Gredos, 1986; <em>Diálogos V. Político</em>, trad. de M.ª Isabel Santa Cruz, Madrid, Gredos, 1988; <em>Diálogos VIII–IX. Leyes</em>, trad. de Francisco Lisi, Madrid, Gredos, 1999.</span></div></div>
+<p class="momento m-1">Aportación</p>
+<p>Platón hace dos aportaciones que la posteridad separó y atribuyó a autores distintos, y conviene devolverlas a su sitio.</p>
+<p>La primera está en la <em>República</em>: la <strong>secuencia degenerativa</strong>. Del régimen mejor —el de los guardianes— se desciende por corrupción sucesiva a la timocracia (gobierno de los amantes del honor), de ésta a la oligarquía (gobierno de los ricos, cuando la riqueza sustituye al honor como criterio del mando), de ésta a la democracia (cuando los excluidos, muchos y empobrecidos, derriban a los pocos) y de ésta a la tiranía (cuando la libertad sin medida engendra el desorden y el pueblo entrega el poder a un protector). No es un ciclo: es una <em>caída</em>, y cada peldaño tiene su causa interna y su correlato psicológico en un tipo de hombre.</p>
+<p>La segunda está en el <em>Político</em>, y es la que funda la tabla: el <strong>cruce de dos criterios</strong>. Al número de los que gobiernan (uno, pocos, muchos) se le superpone un segundo criterio —si gobiernan <em>con sujeción a la ley</em> o sin ella—, y del cruce salen las casillas que Occidente usará durante dos mil años. Es aquí, y no en Aristóteles, donde la sexpartición aparece por primera vez.</p>
+<p>El diálogo añade dos precisiones que suelen perderse. Una: la clasificación tiene <em>doble jerarquía</em> —bajo la ley el mejor gobierno es el de uno, sin ley el menos malo es el de muchos—, de modo que la democracia resulta la más floja de las formas, poco capaz de bien y poco capaz de mal. Otra: todas ellas son imitaciones. Por encima está el político verdadero, el que posee la ciencia de gobernar, y para el cual la ley es un estorbo; la legalidad no es el ideal, sino <em>el sucedáneo de una ciencia que no está disponible</em>.</p>
+<div class="esquema"><span class="rot">El esquema</span><table class="tb"><thead><tr><th>Titular</th><th>Con sujeción a la ley</th><th>Sin sujeción a la ley</th></tr></thead><tbody><tr><td>Uno</td><td>Monarquía (realeza)</td><td>Tiranía</td></tr><tr><td>Pocos</td><td>Aristocracia</td><td>Oligarquía</td></tr><tr><td>Muchos</td><td>Democracia</td><td>Democracia <span class='nota-t'>(un solo nombre para ambas)</span></td></tr></tbody></table></div>
+<p class="momento m-2">Qué conserva del eslabón anterior</p>
+<p>Recoge de Heródoto la tríada por el número y la idea de corrupción específica de cada forma.</p>
+<p class="momento m-3">Qué desplaza o rompe</p>
+<p>Añade el segundo criterio —la ley— y con él duplica las casillas: de tres formas se pasa a seis. Y convierte la corrupción, que en Heródoto era una amenaza puntual de cada régimen, en una <strong>secuencia ordenada y necesaria</strong>.</p>
+<div class="advertencia"><span class="rotulo">Atribución corriente</span>La sexpartición se atribuye habitualmente a Aristóteles. El texto platónico la enuncia antes, y con un criterio distinto —la legalidad, no el interés al que sirve el gobierno—. La diferencia no es menor: decide si lo que hace mala a una forma es que quebrante la ley o que gobierne para sí.</div>
+</div></details>
+<details class="sec sec-c" id="e-03" data-rot="III · Aristóteles">
+<summary><span class="num">§ III</span><span class="t">Aristóteles: el interés común y la disolución del número</span><span class="chev">›</span></summary>
+<div class="cuerpo">
+<div class="ficha"><div class="fila"><span class="et">Pensador</span><span class="va">Aristóteles de Estagira (384–322 a.C.)</span></div><div class="fila"><span class="et">Obra</span><span class="va"><em>Política</em>, libros III y IV, principalmente; redacción hacia 335–322 a.C.</span></div><div class="fila"><span class="et">Apartados clave</span><span class="va">III.6–7 (1278b–1279b: el criterio del interés común y la tabla de seis); III.8 (1279b–1280a: la corrección por la riqueza); III.9 y 14 (1285a: la monarquía despótica de los bárbaros); IV.4 y IV.11 (1290b–1292a y 1295a–1296b: la <span class='gl' data-g='πολιτεία; de polítēs, πολίτης: ciudadano. De ahí: cuerpo cívico, régimen, constitución' data-l='griego' tabindex='0'>politeía</span> como mezcla y la centralidad de la clase media); IV.14–16 (los tres elementos de toda constitución: deliberativo, magistraturas, judicial); IV.9 y VI.2 (sorteo y elección como métodos democrático y oligárquico).</span></div><div class="fila"><span class="et">Edición de referencia</span><span class="va"><em>Política</em>, trad. de Manuela García Valdés, Madrid, Gredos (Biblioteca Clásica Gredos), 1988; ed. bilingüe de Julián Marías y María Araujo, Madrid, Centro de Estudios Políticos y Constitucionales.</span></div></div>
+<p class="momento m-1">Aportación</p>
+<p>Aristóteles hereda la tabla de seis y le cambia el eje. Donde Platón preguntaba si el gobierno se sujeta a la ley, él pregunta <strong>a qué interés sirve</strong>: son rectas las constituciones que gobiernan en vista del interés común, y desviadas las que gobiernan en vista del interés propio de quien manda. El cambio parece técnico y es enorme: introduce en la clasificación un criterio de <em>finalidad</em>, y con él la posibilidad de que un gobierno legal sea, no obstante, ilegítimo.</p>
+<p>Pero el hallazgo decisivo llega inmediatamente después, en III.8, y consiste en <strong>desmontar el criterio que acaba de emplear</strong>. Si los ricos fueran muchos y los pobres pocos, dice, seguiríamos llamando oligarquía al gobierno de los ricos y democracia al de los pobres. Luego el número es un accidente: lo que verdaderamente distingue a una forma de otra no es cuántos gobiernan sino <em>quiénes</em> —los acomodados o los menesterosos—. La tipología, apenas construida, se abre hacia un análisis de la estructura social que la excede.</p>
+<p>De ahí la consecuencia práctica de IV.11: el régimen más estable no es el mejor en abstracto sino el que descansa en una <strong>clase media amplia</strong>, porque neutraliza la oposición estructural entre ricos y pobres, que es la que produce la facción. Es la primera formulación de la mezcla como remedio de un <em>conflicto de clase</em>, y no como equilibrio de virtudes o de estamentos.</p>
+<p>Dos precisiones más que la cadena posterior utilizará. En IV.14–16 distingue tres elementos en toda constitución —el que delibera sobre los asuntos comunes, el de las magistraturas y el que juzga—, matriz remota de la división de poderes, aunque sin la idea de que deban contenerse mutuamente. Y en IV.9 y VI.2 fija el par que reaparecerá en cada discusión sobre representación: el sorteo es el método democrático y la elección, el oligárquico, porque elegir es escoger a los mejores o a los más notables.</p>
+<div class="esquema"><span class="rot">El esquema</span><table class="tb"><thead><tr><th>Titular</th><th>Recta (interés común)</th><th>Desviada (interés propio)</th></tr></thead><tbody><tr><td>Uno</td><td>Monarquía</td><td>Tiranía</td></tr><tr><td>Pocos</td><td>Aristocracia</td><td>Oligarquía</td></tr><tr><td>Muchos</td><td>Politeía</td><td>Democracia</td></tr></tbody></table></div>
+<div class="advertencia"><span class="rotulo">El hilo del despotismo</span>Conviene fijar aquí lo que este recorrido sigue hasta el final. En Aristóteles, lo <em>despótico</em> —de <span class="gl" data-g="δεσπότης; despótēs: amo, señor de la casa, dueño de esclavos. De ahí despotikḗ archḗ, ἀρχή δεσποτική: el mando propio del amo sobre el esclavo" data-l="griego" tabindex="0">despótēs</span>, el amo de la casa— no es una forma de gobierno: es un <strong>modo de mandar</strong>, el del señor sobre el esclavo, definido por ejercerse en interés exclusivo de quien manda y sobre quien no tiene parte en la deliberación. Cuando en III.9 lo aplica a ciertas monarquías bárbaras, lo hace como <em>calificación de un ejercicio</em>, no como sexta casilla: la casilla la ocupa la tiranía. Ese desdoblamiento —el despotismo como modo frente a la tiranía como forma— es lo que Montesquieu cancelará en el eslabón XI.
+<p class="momento m-2">Qué conserva del eslabón anterior</p>
+<p>Hereda de Platón la tabla de seis casillas y de Heródoto la tríada por el número.</p>
+<p class="momento m-3">Qué desplaza o rompe</p>
+<p>Sustituye el criterio de la legalidad por el del <strong>interés común</strong>, y a continuación relativiza el criterio del número señalando la riqueza como la variable real. La tabla queda en pie, pero su fundamento ha sido puesto en cuestión por su propio autor.</p>
+<div class="advertencia"><span class="rotulo">Cautela de transmisión</span>La <em>Política</em> nos llega en la edición y reordenación de Andrónico de Rodas (siglo I a.C.), varios siglos posterior al autor. El orden actual de los libros —en particular la posición de IV–VI respecto de VII–VIII— es objeto de discusión filológica, de modo que no se sabe cuánto de la arquitectura que hoy leemos es del propio Aristóteles.</div>
+</div></details>
+</section>
+<section class="bloque bl-f">
+<div class="bloque-cab"><span class="marca">Bloque B</span><h2>El giro helenístico-romano: el ciclo y la mezcla</h2></div>
+<p class="bloque-intro">La clasificación cede el primer plano a la dinámica: si toda forma simple degenera, el problema deja de ser cuál elegir y pasa a ser cómo frenar la rueda.</p>
+<details class="sec sec-f" id="e-04" data-rot="IV · Polibio">
+<summary><span class="num">§ IV</span><span class="t">Polibio: la caída se cierra en rueda y aparece la mezcla</span><span class="chev">›</span></summary>
+<div class="cuerpo">
+<div class="ficha"><div class="fila"><span class="et">Pensador</span><span class="va">Polibio de Megalópolis (c. 200 – c. 118 a.C.)</span></div><div class="fila"><span class="et">Obra</span><span class="va"><em>Historias</em>, libro VI; compuesto hacia mediados del siglo II a.C., durante su estancia en Roma como rehén aqueo.</span></div><div class="fila"><span class="et">Apartados clave</span><span class="va">VI.3–4 (insuficiencia de la tríada simple y de la sexpartición recibidas); VI.5–9 (la <span class='gl' data-g='ἀνακύκλωσις; aná, ἀνά: de nuevo, hacia arriba; kýklos, κύκλος: círculo, rueda. De ahí: recurrencia cíclica' data-l='griego' tabindex='0'>anakýklōsis</span> completa); VI.10 (Licurgo y Esparta: la mezcla por designio); VI.11–18 (la constitución romana: cónsules, senado y pueblo); VI.51 (comparación con Cartago); VI.57 (la decadencia inevitable, también la de Roma).</span></div><div class="fila"><span class="et">Edición de referencia</span><span class="va"><em>Historias</em>, trad. de Manuel Balasch Recort, Madrid, Gredos (Biblioteca Clásica Gredos), 1981–1983.</span></div></div>
+<p class="momento m-1">Aportación</p>
+<p>Polibio toma la caída platónica y <strong>le cierra el círculo</strong>. La secuencia de la <em>República</em> terminaba en la tiranía como fondo del descenso; Polibio la hace volver al principio, porque de la tiranía surge la reacción de los mejores, y de ahí la aristocracia, la oligarquía, la democracia, la oclocracia —el gobierno de la turba— y, de nuevo, el hombre fuerte que restaura la monarquía. Es la <span class='termino'>anakýklōsis</span>: no un relato histórico sino una <em>ley natural</em> del movimiento de las constituciones, que ocurre «conforme a la naturaleza» y por eso puede preverse.</p>
+<p>De esa ley extrae la consecuencia institucional que gobernará el republicanismo durante dos milenios: si toda forma simple degenera por su propia naturaleza, la salida no consiste en escoger bien entre ellas, sino en <strong>no adoptar ninguna forma simple</strong>. La constitución mixta combina los tres principios de manera que cada uno estorbe y necesite a los otros. No detiene la rueda —Polibio es explícito en VI.57: también Roma decaerá—, pero la retrasa. Y ese cambio de expectativa, de la perfección a la <em>duración</em>, es su marca.</p>
+<p>Roma es el caso demostrativo: los cónsules encarnan el elemento monárquico, el senado el aristocrático y los comicios y tribunos el democrático, y ninguno puede actuar de modo sostenido sin el concurso de los demás. La descripción es discutible como retrato institucional, pero funda un modo de mirar: <em>una constitución se analiza por el modo en que sus órganos se frenan entre sí</em>.</p>
+<p>Novedad de método, además: Polibio no deduce, observa y compara. Y distingue dos vías hacia la mezcla —la de Licurgo, que la instituyó por designio de un legislador, y la de Roma, que llegó a ella por conflictos y ajustes sucesivos, «a través de muchas luchas y dificultades»—. La segunda vía será la que retomen Cicerón, Maquiavelo y el constitucionalismo histórico.</p>
+<div class="esquema"><span class="rot">El esquema · la rueda</span><div class="ciclo"><span class="paso">Monarquía primitiva</span><span class="fl">→</span><span class="paso">Realeza</span><span class="fl">→</span><span class="paso">Tiranía</span><span class="fl">→</span><span class="paso">Aristocracia</span><span class="fl">→</span><span class="paso">Oligarquía</span><span class="fl">→</span><span class="paso">Democracia</span><span class="fl">→</span><span class="paso">Oclocracia</span><span class="fl">↺</span></div><p class="ciclo-pie">Y de la oclocracia, de nuevo el hombre fuerte: la rueda vuelve a empezar. La constitución mixta no sale del ciclo: lo retarda.</p></div>
+<p class="momento m-2">Qué conserva del eslabón anterior</p>
+<p>Recibe de Platón la degeneración ordenada y de Aristóteles la sexpartición, que cita para declararla insuficiente.</p>
+<p class="momento m-3">Qué desplaza o rompe</p>
+<p>Convierte la caída lineal en <strong>ciclo</strong> y, sobre todo, cambia la pregunta rectora: de «cuál es la mejor forma» a «cómo se frena la corrupción de cualquier forma». El objeto de la teoría se desplaza de la clasificación a la <em>dinámica</em>, y la mezcla deja de ser una forma más para volverse un remedio.</p>
+<div class="advertencia"><span class="rotulo">Cautela de transmisión</span>El libro VI se conserva de manera fragmentaria, por extractos —principalmente los <em>Excerpta</em> constantinianos y el códice Urbinas—. La reconstrucción del argumento y el orden de los capítulos son en parte obra de los editores modernos, de modo que la nitidez con que hoy leemos la anaciclosis debe algo a la filología del siglo XIX.</div>
+</div></details>
+<details class="sec sec-f" id="e-05" data-rot="V · Cicerón">
+<summary><span class="num">§ V</span><span class="t">Cicerón: la mezcla se juridifica y la república se define por el derecho</span><span class="chev">›</span></summary>
+<div class="cuerpo">
+<div class="ficha"><div class="fila"><span class="et">Pensador</span><span class="va">Marco Tulio Cicerón (106–43 a.C.)</span></div><div class="fila"><span class="et">Obra</span><span class="va"><em>De re publica</em>, libros I–II; compuesto entre 54 y 51 a.C.</span></div><div class="fila"><span class="et">Apartados clave</span><span class="va">I.39 (la definición: la cosa pública es cosa del pueblo, y pueblo es el conjunto asociado por un acuerdo de derecho y una comunidad de utilidad); I.42–45 (las tres formas y sus degeneraciones); I.45 y I.69 (el <span class='gl' data-g='genus quartum (latín): «cuarto género». La constitución mixta no como una de las formas sino como un género propio, superior a las tres' data-l='latín' tabindex='0'>genus quartum</span>: la mezcla como forma mejor y más duradera); libro II (la constitución romana como obra de generaciones, no de un legislador); libro III (el debate sobre la justicia); libro VI (<em>Somnium Scipionis</em>).</span></div><div class="fila"><span class="et">Edición de referencia</span><span class="va"><em>Sobre la república</em>, trad. de Álvaro d'Ors, Madrid, Gredos (Biblioteca Clásica Gredos), 1984.</span></div></div>
+<p class="momento m-1">Aportación</p>
+<p>Cicerón latiniza la mezcla polibiana y le añade tres cosas que la vuelven jurídica.</p>
+<p>La primera y más importante: <strong>define la república por el derecho y no por el número</strong>. La cosa pública es cosa del pueblo, pero «pueblo» no designa cualquier agregado de hombres, sino el reunido por un acuerdo acerca del derecho y por una comunidad de intereses. El criterio de legitimidad deja de residir en la virtud del gobernante y pasa a residir en la existencia de un <em>vínculo jurídico compartido</em>. La consecuencia es tajante y será citada durante siglos: donde el gobernante actúa sin ese acuerdo no hay una república mala, sino que <em>no hay república en absoluto</em>. La tiranía deja de ser una casilla de la tabla para convertirse en la negación de la cosa misma.</p>
+<p>La segunda: la mezcla como <span class='termino'>genus quartum</span>, un cuarto género que no se sitúa junto a las tres formas sino <em>por encima</em> de ellas, y que se prefiere por ser el más estable y el más equitativo, ya que concede a cada parte de la ciudad lo que le corresponde sin dejar a ninguna sin freno.</p>
+<p>La tercera: la <strong>historicidad</strong>. Contra el modelo griego del legislador único —Licurgo, Solón—, el libro II sostiene que la constitución romana no es obra de un ingenio ni de un momento, sino de muchos hombres y de muchas generaciones. Es un argumento de consecuencias larguísimas: reaparecerá en Maquiavelo, en Burke y en todo el constitucionalismo que desconfía de las fundaciones deliberadas.</p>
+<p class="momento m-2">Qué conserva del eslabón anterior</p>
+<p>Toma de Polibio el ciclo y la constitución mixta, y de la tradición griega la tríada.</p>
+<p class="momento m-3">Qué desplaza o rompe</p>
+<p>Sustituye el fundamento naturalista por uno <strong>jurídico</strong>: lo que hace república a una comunidad no es la forma de su gobierno sino el consenso en torno al derecho. Con eso el eje de la evaluación se desplaza del <em>quién manda</em> al <em>bajo qué condiciones</em>.</p>
+<div class="advertencia"><span class="rotulo">Cautela de transmisión</span>El texto se perdió: durante toda la Edad Media se conocía por citas —sobre todo de Agustín y Lactancio— y por el <em>Somnium Scipionis</em>, transmitido aparte con el comentario de Macrobio. El grueso de los libros I–III se recuperó en 1819, cuando Angelo Mai identificó un palimpsesto vaticano bajo un comentario de Agustín a los Salmos. La cadena europea entre Cicerón y Maquiavelo funcionó, por tanto, <em>sin este texto</em>: la mezcla llegó al Renacimiento por otras vías.</div>
+</div></details>
+</section>
+<section class="bloque bl-m">
+<div class="bloque-cab"><span class="marca">Bloque C</span><h2>El corte y la restitución</h2></div>
+<p class="bloque-intro">Mil trescientos años sin la Política en Occidente. Lo que vuelve en el siglo XIII vuelve acompañado de una pregunta que la Antigüedad no había formulado así: de quién procede la autoridad.</p>
+<details class="sec sec-m" id="e-06" data-rot="VI · Moerbeke · Tomás · Marsilio">
+<summary><span class="num">§ VI</span><span class="t">El corte y la restitución: Moerbeke, Tomás de Aquino, Marsilio de Padua</span><span class="chev">›</span></summary>
+<div class="cuerpo">
+<div class="ficha"><div class="fila"><span class="et">Pensador</span><span class="va">Guillermo de Moerbeke (c. 1215–1286) · Tomás de Aquino (1224/25–1274) · Marsilio de Padua (c. 1275–1342)</span></div><div class="fila"><span class="et">Obra</span><span class="va">Traducción latina completa de la <em>Política</em>, hecha del griego hacia 1260–1265 · <em>De regno ad regem Cypri</em> (h. 1265) y <em>Sententia libri Politicorum</em> (inacabado, h. 1269–1272) · <em>Defensor pacis</em>, concluido el 24 de junio de 1324.</span></div><div class="fila"><span class="et">Apartados clave</span><span class="va">Tomás de Aquino, <em>Summa theologiae</em> I-II, q. 95 a. 4 (las formas de gobierno y la ley) y q. 105 a. 1 (el régimen mixto como el mejor, leído sobre la constitución mosaica); <em>De regno</em> I, 1–6 (monarquía y tiranía). Marsilio de Padua, <em>Defensor pacis</em> I, capítulos VIII–IX (formas de gobierno), XII–XIII (el <span class='gl' data-g='legislator humanus (latín): el legislador humano. En Marsilio, la universitas civium —el conjunto de los ciudadanos— o su valentior pars, única fuente de la ley coactiva' data-l='latín' tabindex='0'>legislator humanus</span> y la <span class='termino'>valentior pars</span>), XV (institución del <em>pars principans</em>) y XVIII (su corrección y deposición).</span></div><div class="fila"><span class="et">Edición de referencia</span><span class="va">Tomás de Aquino, <em>La monarquía</em>, ed. y trad. de Laureano Robles y Ángel Chueca, Madrid, Tecnos, 1989. Marsilio de Padua, <em>El defensor de la paz</em>, trad. de Luis Martínez Gómez, Madrid, Tecnos, 1989.</span></div></div>
+<p class="momento m-1">Aportación</p>
+<p>Este eslabón es el que hace que haya cadena y no reinvención, y por eso conviene no saltárselo: <strong>la <em>Política</em> de Aristóteles no circuló en el Occidente latino durante casi un milenio</strong>. Reaparece hacia 1260 con la traducción íntegra de Guillermo de Moerbeke, hecha directamente del griego. Solo a partir de esa fecha existe en Europa un vocabulario aristotélico de las formas de gobierno disponible para ser discutido.</p>
+<p>Tomás de Aquino lo recibe de inmediato y lo cruza con la Escritura. En la <em>Summa</em> (I-II, q. 105 a. 1) sostiene que la mejor constitución es la <strong>mixta</strong>: uno que gobierne por su virtud, unos pocos que participen del mando también por virtud, y la elección de esos pocos a cargo de todos, de modo que todos tengan parte. La mezcla clásica queda así reformulada dentro de la teología política y transmitida al escolasticismo posterior, que la llevará hasta Suárez y la Escuela de Salamanca.</p>
+<p>Marsilio da, sesenta años después, el paso que ninguna fuente antigua había dado con esta nitidez: la fuente de la ley coactiva es el <span class='termino'>legislator humanus</span>, esto es, la <em>universitas civium</em> —el conjunto de los ciudadanos— o su <em>valentior pars</em>, la parte más valiosa considerada en cantidad y en calidad. El gobernante, la <em>pars principans</em>, no es fuente de autoridad sino <strong>instituido por ella</strong>, y por ella corregible y deponible si excede su encargo.</p>
+<p>El resultado, para la cadena, es una pregunta nueva que se superpone a la clasificación heredada. La Antigüedad preguntaba cuántos gobiernan y en interés de quién; a partir de aquí se pregunta también, y con creciente insistencia, <em>de dónde procede la autoridad de quien gobierna</em>. Esa pregunta será el eje de todo el bloque siguiente.</p>
+<p class="momento m-2">Qué conserva del eslabón anterior</p>
+<p>Restituye materialmente el texto aristotélico y conserva de la línea ciceroniana y escolástica la preferencia por la mezcla.</p>
+<p class="momento m-3">Qué desplaza o rompe</p>
+<p>Introduce el criterio del <strong>origen</strong> de la autoridad —quién la instituye— junto al del ejercicio —quién manda y para quién—. Es el germen de lo que Bodino convertirá en soberanía y Rousseau en la distinción entre soberanía y gobierno.</p>
+<div class="advertencia"><span class="rotulo">El hueco real</span>Conviene no leer la cadena como una transmisión continua. Entre Cicerón y Moerbeke hay unos mil trescientos años en que la tipología sobrevivió de manera fragmentaria y de segunda mano: por las <em>Etimologías</em> de Isidoro, por el derecho romano justinianeo, por los espejos de príncipes y por citas patrísticas —no por lectura directa de Aristóteles ni de Polibio, indisponibles ambos—. Lo que se restituye en el siglo XIII se restituye sobre un corte, y la conciencia de ese corte forma parte del sentido de la cadena.</div>
+</div></details>
+<details class="sec sec-f" id="e-07" data-rot="VII · Maquiavelo">
+<summary><span class="num">§ VII</span><span class="t">Maquiavelo: el conducto de Polibio y el conflicto como fuente de libertad</span><span class="chev">›</span></summary>
+<div class="cuerpo">
+<div class="ficha"><div class="fila"><span class="et">Pensador</span><span class="va">Nicolás Maquiavelo (1469–1527)</span></div><div class="fila"><span class="et">Obra</span><span class="va"><em>Discursos sobre la primera década de Tito Livio</em>, redactados hacia 1513–1519 e impresos póstumamente en Roma y Florencia, 1531. Como contrapunto, <em>El príncipe</em>, escrito en 1513 e impreso en 1532.</span></div><div class="fila"><span class="et">Apartados clave</span><span class="va"><em>Discursos</em> I.2 (las seis formas, el ciclo y la elección de la república mixta); I.4 (los tumultos entre plebe y senado como causa de la libertad romana); I.5–6 (a quién confiar la guarda de la libertad); I.16–18 (la corrupción y sus remedios); I.58 (la multitud más sabia y más constante que el príncipe); III.1 (la necesidad de volver periódicamente a los principios). <em>El príncipe</em>, cap. I (la división operativa: repúblicas o principados).</span></div><div class="fila"><span class="et">Edición de referencia</span><span class="va"><em>Discursos sobre la primera década de Tito Livio</em>, trad. de Ana Martínez Arancón, Madrid, Alianza, 1987. <em>El príncipe</em>, ed. de Miguel Ángel Granada, Madrid, Alianza.</span></div></div>
+<p class="momento m-1">Aportación</p>
+<p>Maquiavelo es, literalmente, el <strong>conducto</strong>: en <em>Discursos</em> I.2 reexpone la anaciclosis polibiana casi punto por punto —las seis formas, la degeneración de cada una, el retorno del ciclo— y concluye, con Polibio, que el legislador prudente escoge una constitución mixta que participe de las tres. Sin este capítulo, la línea Polibio–Cicerón no habría llegado a la modernidad con la fuerza con que llegó.</p>
+<p>Pero introduce dos cambios que la vuelven irreconocible. El primero, y es una ruptura mayor con toda la Antigüedad: <strong>el conflicto interno es productivo</strong>. Para Polibio y Cicerón la mezcla sirve para neutralizar la discordia; para Maquiavelo (I.4) las desuniones entre la plebe y el senado <em>fueron la causa</em> de la libertad de Roma, porque de ellas nacieron las leyes y las instituciones que la protegieron. La constitución mixta deja de ser un equilibrio estático entre estamentos y pasa a ser un <em>conflicto institucionalizado</em> —una máquina que convierte el antagonismo social en normas—. Ninguna fuente antigua dice esto.</p>
+<p>El segundo: la tipología descriptiva se contrae. <em>El príncipe</em> se abre con una división de dos —todos los Estados son repúblicas o principados—, y esa es la herramienta con la que efectivamente trabaja. La tabla de seis sobrevive en los <em>Discursos</em> como herencia erudita, pero ha dejado de ser el instrumento de análisis.</p>
+<p>Queda además un criterio de evaluación nuevo. Los regímenes ya no se juzgan por su justicia ni por su conformidad a un orden natural, sino por su capacidad de <em>durar</em> y de <em>crecer</em>: Roma es preferible a Esparta y a Venecia porque, al admitir el conflicto y la incorporación de nuevos ciudadanos, pudo expandirse, aunque a costa de mayor turbulencia.</p>
+<p class="momento m-2">Qué conserva del eslabón anterior</p>
+<p>Transmite íntegro a Polibio —ciclo y mezcla— por vía de la lectura humanista, y conserva de Cicerón la preferencia por la constitución nacida del tiempo antes que del designio.</p>
+<p class="momento m-3">Qué desplaza o rompe</p>
+<p>Hace del <strong>conflicto</strong> la fuente de la libertad y no su enfermedad; y sustituye el criterio de la justicia por el de la duración y la expansión. La mezcla pasa de arquitectura de equilibrio a dispositivo dinámico.</p>
+</div></details>
+</section>
+<section class="bloque bl-c">
+<div class="bloque-cab"><span class="marca">Bloque D</span><h2>La refundación soberanista</h2></div>
+<p class="bloque-intro">El criterio cambia de raíz: ya no el número ni el interés, sino dónde reside la soberanía. La mezcla es declarada imposible y las formas desviadas, suprimidas.</p>
+<details class="sec sec-c" id="e-08" data-rot="VIII · Bodino">
+<summary><span class="num">§ VIII</span><span class="t">Bodino: el criterio se traslada a la soberanía y la mezcla se declara imposible</span><span class="chev">›</span></summary>
+<div class="cuerpo">
+<div class="ficha"><div class="fila"><span class="et">Pensador</span><span class="va">Jean Bodin (1529/30–1596)</span></div><div class="fila"><span class="et">Obra</span><span class="va"><em>Les six livres de la République</em>, París, 1576; versión latina del propio autor, <em>De republica libri sex</em>, 1586.</span></div><div class="fila"><span class="et">Apartados clave</span><span class="va">I.8 (definición de la <span class='gl' data-g='souveraineté (francés): la puissance absolue et perpétuelle d\'une République. Poder absoluto y perpetuo, no delegado ni sujeto a plazo, cuya marca principal es dar la ley sin el consentimiento de otro' data-l='francés' tabindex='0'>souveraineté</span>: poder absoluto y perpetuo); II.1 (solo tres formas de Estado, según dónde resida la soberanía); II.2–5 (monarquía señorial, real y tiránica); II.7 (imposibilidad del Estado mixto); VI.4 (comparación de las formas y preferencia por la monarquía real).</span></div><div class="fila"><span class="et">Edición de referencia</span><span class="va"><em>Los seis libros de la República</em>, selección, trad. y estudio preliminar de Pedro Bravo Gala, Madrid, Tecnos, 1985 (edición abreviada de referencia en castellano).</span></div></div>
+<p class="momento m-1">Aportación</p>
+<p>Bodino es el <strong>eslabón negativo</strong> de la cadena, y por eso el más decisivo del bloque moderno: acepta la tríada pero la refunda sobre un criterio enteramente nuevo. No cuántos gobiernan, ni en interés de quién, sino <em>dónde reside la soberanía</em> —ese poder absoluto y perpetuo cuya marca principal es dar la ley sin el consentimiento de nadie—.</p>
+<p>Y como la soberanía es por definición <strong>indivisible</strong> —un poder que se reparte no es supremo—, se siguen dos consecuencias demoledoras para todo lo anterior.</p>
+<p>La primera: <em>la constitución mixta es imposible</em>. No un arreglo defectuoso: una contradicción en los términos. Polibio y Cicerón, sostiene Bodino, describieron mal Roma; lo que tomaron por soberanía repartida entre cónsules, senado y pueblo era un solo titular con la administración distribuida. Con esto el hilo republicano queda cortado de un tajo, y habrá que esperar a Harrington y a Madison para que se restituya bajo otro nombre.</p>
+<p>La segunda: hay que distinguir la <strong>forma del Estado</strong> de la <strong>forma del gobierno</strong>. Una monarquía —soberanía en uno solo— puede gobernarse popularmente si distribuye los cargos entre todos; una democracia puede administrarse aristocráticamente si los reserva a los notables. Confundir ambos planos es, para Bodino, el error que vicia toda la tradición anterior. La distinción es una de las herramientas conceptuales más duraderas que produce la cadena entera.</p>
+<p>Y una precisión que la posteridad usará contra su propio autor: distingue la <em>monarquía real</em>, que respeta las leyes de la naturaleza y la propiedad de los súbditos; la <em>señorial</em>, en que el príncipe se ha hecho dueño de bienes y personas por conquista; y la <em>tiránica</em>, que desprecia las leyes naturales. Soberanía absoluta y despotismo no son, para él, la misma cosa.</p>
+<p class="momento m-2">Qué conserva del eslabón anterior</p>
+<p>Conserva la tríada según el número de titulares —uno, pocos, muchos—, que es lo único que sobrevive de la tabla antigua.</p>
+<p class="momento m-3">Qué desplaza o rompe</p>
+<p>Traslada el criterio a la <strong>titularidad de la soberanía</strong>; <strong>niega la constitución mixta</strong>; y separa forma de Estado de forma de gobierno. Después de Bodino, clasificar regímenes es responder a la pregunta de quién es soberano, no a la de quién administra.</p>
+</div></details>
+<details class="sec sec-c" id="e-09" data-rot="IX · Hobbes">
+<summary><span class="num">§ IX</span><span class="t">Hobbes: la supresión de las formas desviadas</span><span class="chev">›</span></summary>
+<div class="cuerpo">
+<div class="ficha"><div class="fila"><span class="et">Pensador</span><span class="va">Thomas Hobbes (1588–1679)</span></div><div class="fila"><span class="et">Obra</span><span class="va"><em>Leviathan</em>, Londres, 1651. Antecedentes del mismo argumento en <em>The Elements of Law</em> (1640) y <em>De cive</em> (1642).</span></div><div class="fila"><span class="et">Apartados clave</span><span class="va">XVII (la generación del Estado y la definición de la persona civil); XVIII (los derechos del soberano por institución); XIX (las tres formas y la negación de las restantes); XX (el dominio despótico, fundado en el pacto del vencido); XXIX (las enfermedades que disuelven al Estado, entre ellas el poder dividido).</span></div><div class="fila"><span class="et">Edición de referencia</span><span class="va"><em>Leviatán</em>, trad. de Manuel Sánchez Sarto, México, FCE, 1940 (reediciones posteriores); trad. de Carlos Mellizo, Madrid, Alianza, 1989.</span></div></div>
+<p class="momento m-1">Aportación</p>
+<p>Hobbes remata lo que Bodino había empezado, y lo hace con una operación de una economía brutal: <strong>suprime la mitad normativa de la tabla</strong>. Solo hay tres formas de Estado, según dónde esté depositada la persona del representante soberano: monarquía, aristocracia y democracia.</p>
+<p>Tiranía, oligarquía y anarquía no son formas distintas de gobierno, sino <em>los mismos regímenes nombrados por quien los detesta</em>: «tiranía» es como llaman a la monarquía los que están descontentos con ella, y «oligarquía» como llaman a la aristocracia los que no participan de ella. De un solo golpe desaparece la columna entera de las formas desviadas, y con ella el criterio del interés común que Aristóteles había colocado en su lugar. La evaluación moral queda expulsada de la clasificación, que pasa a ser puramente descriptiva.</p>
+<p>En el capítulo XXIX la mezcla recibe su segunda condena, ahora con vocabulario clínico: un poder dividido figura entre las enfermedades que llevan al Estado a la disolución, porque un reino dividido contra sí mismo no puede subsistir. Bodino la había declarado imposible; Hobbes la declara mortal.</p>
+<p>Queda, sin embargo, un residuo que importa para el argumento de toda esta cadena: en el capítulo XX Hobbes conserva el <strong>dominio despótico</strong>, pero <em>no como forma de gobierno</em>, sino como <em>modo de adquisición</em> del dominio —el que se funda en el pacto del vencido con el vencedor, por oposición al dominio por generación—. También para él, todavía, el despotismo es una manera de <em>tener</em> y <em>ejercer</em> el poder, no una casilla de la tabla.</p>
+<p class="momento m-2">Qué conserva del eslabón anterior</p>
+<p>Recoge de Bodino la tríada y la indivisibilidad de la soberanía, y radicaliza ambas.</p>
+<p class="momento m-3">Qué desplaza o rompe</p>
+<p>Elimina las formas desviadas y con ellas la capacidad calificadora de la tipología. Es el punto más bajo de la línea normativa de la cadena: la palabra «tiranía» pierde su estatuto conceptual y queda reducida a expresión de disgusto.</p>
+</div></details>
+<details class="sec sec-f" id="e-10" data-rot="X · Harrington">
+<summary><span class="num">§ X</span><span class="t">Harrington: la mezcla restituida sobre una base material</span><span class="chev">›</span></summary>
+<div class="cuerpo">
+<div class="ficha"><div class="fila"><span class="et">Pensador</span><span class="va">James Harrington (1611–1677)</span></div><div class="fila"><span class="et">Obra</span><span class="va"><em>The Commonwealth of Oceana</em>, Londres, 1656, dedicada a Oliver Cromwell.</span></div><div class="fila"><span class="et">Apartados clave</span><span class="va">«The Preliminaries» (el imperio de las leyes y no de los hombres; la doctrina del <em>balance</em> y la ley agraria); «The Council of Legislators» y «The Model of the Commonwealth of Oceana» (los <em>orders</em>: rotación de cargos, voto secreto por balotas, senado que delibera y propone frente a asamblea popular que resuelve sin debatir, magistratura que ejecuta).</span></div><div class="fila"><span class="et">Edición de referencia</span><span class="va"><em>La República de Océana</em>, trad. de Enrique Díez-Canedo, México, FCE, 1987.</span></div></div>
+<p class="momento m-1">Aportación</p>
+<p>Harrington restituye la constitución mixta contra Bodino y contra Hobbes, pero sobre un fundamento nuevo, y por eso su eslabón no es una vuelta atrás sino un desplazamiento: el fundamento es <strong>material</strong>.</p>
+<p>La tesis del <em>balance</em>: el poder político sigue a la distribución de la propiedad, señaladamente de la tierra. Donde un solo hombre posee la mayor parte, la forma natural es la monarquía absoluta; donde la poseen unos pocos, la monarquía mixta o la aristocracia; donde el pueblo tiene el balance, ninguna forma es estable salvo la república. Las constituciones no se escogen libremente: se corresponden con una estructura de propiedad, y un régimen que contradice a su balance es inestable por necesidad. De ahí la <strong>ley agraria</strong>, que limita la acumulación de tierra: para conservar la república hay que impedir que la propiedad se reconcentre. Es la primera formulación moderna de que el régimen político descansa en una base económica, y de ella arranca una línea que llega hasta Marx.</p>
+<p>De aquí sale también la fórmula que el constitucionalismo repetirá durante siglos: la república es <strong>el imperio de las leyes y no de los hombres</strong>, recogida de la tradición aristotélica y acuñada aquí en su forma canónica.</p>
+<p>Y una ingeniería institucional concreta, no un ideal: rotación obligatoria de los cargos —de modo que nadie se perpetúe—, voto secreto por balotas, y sobre todo la división del cuerpo legislativo en un senado que delibera y <em>propone</em> y una asamblea popular que <em>decide</em> sin debatir. El fundamento de esta última regla es el símil de las dos muchachas que se reparten un pastel: una divide y la otra escoge. Separar la propuesta de la decisión es una técnica de contención, no una jerarquía de virtudes.</p>
+<p class="momento m-2">Qué conserva del eslabón anterior</p>
+<p>Recoge la línea Polibio–Maquiavelo: la mezcla, la rotación, la desconfianza de la perpetuación en el cargo.</p>
+<p class="momento m-3">Qué desplaza o rompe</p>
+<p>Fundamenta la forma de gobierno en la <strong>estructura de la propiedad</strong> y sustituye la virtud de los gobernantes por el <strong>diseño institucional</strong>. La pregunta pasa de «qué carácter deben tener los que mandan» a «qué disposición de los órganos hace innecesario confiar en su carácter».</p>
+</div></details>
+</section>
+<section class="bloque bl-m">
+<div class="bloque-cab"><span class="marca">Bloque E</span><h2>El umbral moderno</h2></div>
+<p class="bloque-intro">Los dos hilos se cruzan y la tabla clásica se rompe: aparecen el principio junto a la naturaleza, el despotismo como forma autónoma y la separación de poderes como sucesora de la mezcla.</p>
+<details class="sec sec-m" id="e-11" data-rot="XI · Montesquieu">
+<summary><span class="num">§ XI</span><span class="t">Montesquieu: la naturaleza, el principio y el despotismo como forma</span><span class="chev">›</span></summary>
+<div class="cuerpo">
+<div class="ficha"><div class="fila"><span class="et">Pensador</span><span class="va">Charles-Louis de Secondat, barón de La Brède y de Montesquieu (1689–1755)</span></div><div class="fila"><span class="et">Obra</span><span class="va"><em>De l'esprit des lois</em>, Ginebra, 1748, publicado anónimamente; incluido en el Índice romano en 1751.</span></div><div class="fila"><span class="et">Apartados clave</span><span class="va">Libro II (la naturaleza de los tres gobiernos); libro III (sus principios: virtud, honor, temor); libros IV–VII (consecuencias en educación, leyes, lujo y condición de las mujeres); libro VIII (la corrupción de los principios); libro XI, caps. 4 y 6 (la libertad política y la constitución de Inglaterra); libros XIV–XVIII (climas y terreno).</span></div><div class="fila"><span class="et">Edición de referencia</span><span class="va"><em>Del espíritu de las leyes</em>, trad. de Mercedes Blázquez y Pedro de Vega, Madrid, Tecnos, 1972 (reediciones posteriores).</span></div></div>
+<p class="momento m-1">Aportación</p>
+<p>Es el eslabón en que los dos hilos se cruzan y en que la tabla clásica se rompe. Tres movimientos simultáneos.</p>
+<p><strong>Primero: sustituye la tipología heredada.</strong> No seis formas ni la tríada por el número, sino tres naturalezas —<em>república</em> (subdividida en democrática y aristocrática), <em>monarquía</em> y <em>despotismo</em>—. Y el criterio ya no es cuántos mandan: la monarquía es el gobierno de uno solo <em>con leyes fijas y poderes intermedios</em> —nobleza, clero, cuerpos judiciales— que canalizan y limitan su voluntad; el despotismo es el gobierno de uno solo <em>sin ley y sin freno</em>. Uno y otro tienen el mismo número de titulares. Lo que los separa es la <strong>presencia o ausencia de contención</strong>.</p>
+<p><strong>Segundo: añade un eje inédito.</strong> Junto a la <em>naturaleza</em> de cada gobierno —quién tiene el poder y cómo lo ejerce— está su <em>principio</em>: la pasión humana que lo hace funcionar. La virtud política en la república, el honor en la monarquía, el temor en el despotismo. Y de ahí una teoría de la decadencia (libro VIII) que no es cíclica sino causal: los gobiernos no se corrompen por el giro de una rueda sino cuando <em>se corrompe su principio</em> —cuando en la república se apaga el amor a la igualdad, cuando en la monarquía el honor se degrada en servilismo—.</p>
+<p><strong>Tercero: reformula la mezcla como separación de poderes.</strong> En XI.6, leyendo Inglaterra, formula la doctrina que sustituirá a la constitución mixta antigua: no un equilibrio entre estamentos sociales, sino la distinción de tres funciones —legislativa, ejecutiva y de juzgar— repartidas de modo que ninguna las reúna todas. Y la enuncia bajo la máxima del capítulo 4, que es la que sostiene todo el edificio: es una experiencia eterna que todo hombre que tiene poder tiende a abusar de él, y avanza hasta que encuentra límites; para que no se pueda abusar del poder, es preciso que, por la disposición de las cosas, el poder detenga al poder.</p>
+<p>El despotismo es su innovación conceptual mayor, y la que más consecuencias tendrá: <strong>por primera vez ocupa una casilla propia de la tabla</strong>, con su naturaleza, su principio, su educación, su régimen de propiedad y hasta su clima. Deja de ser un modo de mandar y se convierte en un tipo de régimen.</p>
+<div class="esquema"><span class="rot">El esquema</span><table class="tb"><thead><tr><th>Gobierno</th><th>Naturaleza (quién y cómo)</th><th>Principio (qué lo mueve)</th></tr></thead><tbody><tr><td>República democrática</td><td>El pueblo en cuerpo tiene el poder soberano</td><td>La virtud política</td></tr><tr><td>República aristocrática</td><td>Una parte del pueblo lo tiene</td><td>La virtud, moderada por la moderación</td></tr><tr><td>Monarquía</td><td>Uno solo, con leyes fijas y poderes intermedios</td><td>El honor</td></tr><tr><td>Despotismo</td><td>Uno solo, sin ley y sin regla, por su voluntad</td><td>El temor</td></tr></tbody></table></div>
+<p class="momento m-2">Qué conserva del eslabón anterior</p>
+<p>Conserva la tríada y la preocupación clásica por la corrupción, y recoge la mezcla en su versión funcional.</p>
+<p class="momento m-3">Qué desplaza o rompe</p>
+<p>Abandona el criterio del número y el par recto/desviado; introduce el <strong>principio</strong> junto a la naturaleza; y erige el <strong>despotismo en forma autónoma</strong>, lo que ninguna fuente anterior había hecho.</p>
+<div class="advertencia"><span class="rotulo">Contexto de formación de la categoría</span>El despotismo de Montesquieu se construye sobre relatos de viajeros a Persia, Turquía y China —Chardin, Tavernier, Du Halde—, y fue contestado ya en su tiempo: Voltaire y los jesuitas informantes sobre China negaron que el imperio careciera de leyes y de cuerpos reguladores. La casilla nace, pues, cargada de una imagen de Oriente que la investigación posterior desmontaría caso por caso, y su uso como categoría comparativa arrastra ese origen.</div>
+</div></details>
+<details class="sec sec-c" id="e-12" data-rot="XII · Rousseau">
+<summary><span class="num">§ XII</span><span class="t">Rousseau: la soberanía no tiene formas; el gobierno sí</span><span class="chev">›</span></summary>
+<div class="cuerpo">
+<div class="ficha"><div class="fila"><span class="et">Pensador</span><span class="va">Jean-Jacques Rousseau (1712–1778)</span></div><div class="fila"><span class="et">Obra</span><span class="va"><em>Du contrat social, ou principes du droit politique</em>, Ámsterdam, 1762.</span></div><div class="fila"><span class="et">Apartados clave</span><span class="va">I.6–7 (el pacto y la voluntad general); II.1–2 (la soberanía es inalienable e indivisible); II.6 (qué es la ley); III.1 (el gobierno como cuerpo intermedio; la fórmula de la razón doblada); III.3 (la división de los gobiernos según el número de magistrados); III.4 (democracia: si hubiera un pueblo de dioses, se gobernaría democráticamente); III.10 (el abuso del gobierno y su degeneración como usurpación); III.15 (contra la representación); III.16–18 (la institución del gobierno no es un contrato; las asambleas periódicas).</span></div><div class="fila"><span class="et">Edición de referencia</span><span class="va"><em>Del contrato social</em>, trad. de Mauro Armiño, Madrid, Alianza; ed. de María José Villaverde, Madrid, Tecnos.</span></div></div>
+<p class="momento m-1">Aportación</p>
+<p>Rousseau ejecuta la separación que venía latente desde Marsilio y que Bodino había insinuado, y al ejecutarla <strong>salva la tipología rebajándola de rango</strong>.</p>
+<p>La operación es esta: la <strong>soberanía</strong> pertenece siempre e inalienablemente al pueblo, es indivisible y no admite formas —no hay «formas de soberanía», solo hay soberano o no lo hay—. Lo que sí admite formas es el <strong>gobierno</strong>, que no es un poder originario sino un cuerpo intermedio, un comisionado encargado de ejecutar la ley que el soberano da. Y como el gobierno es un encargo, la clasificación antigua sigue siendo utilizable —democracia, aristocracia, monarquía según el número de magistrados a quienes se ha confiado la administración— pero ha perdido su función más importante: <em>ya no dice quién es legítimo</em>. Solo dice a cuántos se ha confiado la ejecución.</p>
+<p>Las consecuencias reordenan toda la cadena anterior. Una monarquía puede ser legítima si la ley procede del pueblo reunido; una democracia de gobierno puede ser ilegítima si el cuerpo de magistrados se arroga la legislación. La pregunta clásica —¿cuál es la mejor forma?— se vuelve secundaria y dependiente de circunstancias: Rousseau contesta que depende del tamaño del Estado, y que la democracia como forma de gobierno, en sentido estricto, conviene a un pueblo de dioses y no a hombres.</p>
+<p>Y la degeneración cambia de estatuto: deja de ser un ciclo natural —como en Polibio— y pasa a ser un <em>hecho identificable y calificable</em>, la usurpación del soberano por el gobierno (III.10). Contra ella el pueblo conserva un remedio institucional, no una esperanza: las asambleas periódicas en que se someten a votación dos cuestiones separadas —si place al soberano conservar la forma presente de gobierno y si place dejar la administración a quienes la tienen— (III.18).</p>
+<p class="momento m-2">Qué conserva del eslabón anterior</p>
+<p>Conserva la tríada por el número, ahora aplicada exclusivamente al gobierno, y hereda de Bodino la indivisibilidad de la soberanía —invirtiendo su titular—.</p>
+<p class="momento m-3">Qué desplaza o rompe</p>
+<p><strong>Desacopla titularidad y ejercicio.</strong> La tipología queda subordinada al principio de soberanía popular y pierde su capacidad legitimadora: clasificar gobiernos ya no es clasificar legitimidades.</p>
+</div></details>
+<details class="sec sec-f" id="e-13" data-rot="XIII · Madison">
+<summary><span class="num">§ XIII</span><span class="t">Madison y El Federalista: de la tipología a la ingeniería</span><span class="chev">›</span></summary>
+<div class="cuerpo">
+<div class="ficha"><div class="fila"><span class="et">Pensador</span><span class="va">James Madison (1751–1836), con Alexander Hamilton (1755/57–1804) y John Jay (1745–1829)</span></div><div class="fila"><span class="et">Obra</span><span class="va"><em>The Federalist</em>, ochenta y cinco artículos publicados en la prensa neoyorquina entre octubre de 1787 y agosto de 1788 bajo el seudónimo «Publius»; edición en volumen, Nueva York, 1788.</span></div><div class="fila"><span class="et">Apartados clave</span><span class="va">Nº 9 y 10 (las facciones; la distinción entre democracia y república; la ventaja de la república extensa); Nº 39 (carácter en parte federal y en parte nacional); Nº 47–48 (lectura crítica de Montesquieu: la separación no puede ser absoluta; las «barreras de pergamino»); Nº 51 (los frenos recíprocos: la ambición debe contrarrestar a la ambición); Nº 57 y 62–63 (representación, senado y estabilidad).</span></div><div class="fila"><span class="et">Edición de referencia</span><span class="va"><em>El Federalista</em>, trad. de Gustavo R. Velasco, México, FCE, 1943 (reediciones posteriores).</span></div></div>
+<p class="momento m-1">Aportación</p>
+<p>El Federalista traduce a <strong>ingeniería constitucional</strong> lo que hasta entonces había sido tipología, y lo hace en el curso de una polémica práctica: convencer a Nueva York de ratificar una constitución concreta. Tres movimientos.</p>
+<p><strong>Primero, redefine los términos.</strong> Llama <em>democracia</em> a la asamblea directa de un número pequeño de ciudadanos y <em>república</em> al gobierno representativo. Y sostiene, contra toda la tradición —que desde Aristóteles ligaba la libertad a los territorios pequeños y homogéneos—, que la república representativa funciona <em>mejor cuanto más extensa</em>: en un territorio grande la multiplicidad de facciones e intereses impide que uno solo forme mayoría estable y opresora (Nº 10). La escala deja de ser un límite y se convierte en un recurso. Es una de las inversiones más audaces de toda la cadena.</p>
+<p><strong>Segundo, corrige a Montesquieu</strong> (Nº 47–48): la separación de poderes no puede ser absoluta, y declararla en el texto constitucional no basta —son «barreras de pergamino» que el poder más fuerte atraviesa sin esfuerzo—. Hace falta que cada rama disponga de <em>medios constitucionales</em> y de <em>motivos personales</em> para resistir las invasiones de las otras: el veto, la división del legislativo, la inamovilidad judicial.</p>
+<p><strong>Tercero, sustituye definitivamente la virtud por el diseño.</strong> La formulación del Nº 51 es la del programa entero: si los hombres fueran ángeles no haría falta gobierno, y si los gobernaran ángeles no harían falta controles; como no lo son, la contención no puede descansar en el carácter de los gobernantes sino en la disposición de los órganos, dispuesta de modo que la ambición de cada uno contrarreste la de los demás.</p>
+<p class="momento m-2">Qué conserva del eslabón anterior</p>
+<p>Recoge la mezcla y la separación de poderes, y con ellas la preocupación clásica por la corrupción y la duración.</p>
+<p class="momento m-3">Qué desplaza o rompe</p>
+<p><strong>Abandona la tipología como instrumento.</strong> El problema deja de ser elegir la forma correcta y pasa a ser diseñar el mecanismo de contención. Y la representación, que para Rousseau era la muerte de la soberanía, se convierte aquí en su condición técnica de posibilidad a escala continental.</p>
+</div></details>
+</section>
+<section class="bloque bl-f">
+<div class="bloque-cab"><span class="marca">Bloque F</span><h2>La disolución sociológica</h2></div>
+<p class="bloque-intro">El objeto mismo se sustituye: de las formas de gobierno a los tipos de dominación legítima. La casilla se convierte en escala.</p>
+<details class="sec sec-f" id="e-14" data-rot="XIV · Weber">
+<summary><span class="num">§ XIV</span><span class="t">Weber: de las formas de gobierno a los tipos de dominación</span><span class="chev">›</span></summary>
+<div class="cuerpo">
+<div class="ficha"><div class="fila"><span class="et">Pensador</span><span class="va">Max Weber (1864–1920)</span></div><div class="fila"><span class="et">Obra</span><span class="va"><em>Wirtschaft und Gesellschaft</em>, edición póstuma a cargo de Marianne Weber, Tubinga, 1922. Complementariamente, <em>Politik als Beruf</em> (conferencia de 1919).</span></div><div class="fila"><span class="et">Apartados clave</span><span class="va">Primera parte, cap. I, § 16 (poder y dominación) y cap. III, §§ 1–5 (los tres tipos puros de dominación legítima); los desarrollos sobre la burocracia y la dominación legal; sobre la dominación patrimonial y su forma extrema, el <span class='gl' data-g='Sultanismus (alemán): forma extrema del patrimonialismo en que el gobernante dispone del aparato administrativo como de su propiedad personal, sin trabas tradicionales efectivas' data-l='alemán' tabindex='0'>sultanismo</span>; y sobre el carisma y su rutinización.</span></div><div class="fila"><span class="et">Edición de referencia</span><span class="va"><em>Economía y sociedad</em>, trad. de José Medina Echavarría, Juan Roura Parella, Eugenio Ímaz, Eduardo García Máynez y José Ferrater Mora, México, FCE, 1944; nueva edición revisada y anotada por Joaquín Abellán, México, FCE, 2014.</span></div></div>
+<p class="momento m-1">Aportación</p>
+<p>Weber cierra la cadena <strong>disolviendo su objeto</strong>. No clasifica formas de gobierno: clasifica <em>fundamentos de legitimidad</em> —dominación racional-legal, tradicional y carismática—, y con ello desplaza la pregunta rectora desde «quién manda y cuántos son» hacia <strong>«por qué se obedece»</strong>. La tabla de seis, y aun la tríada por el número, dejan de ser el instrumento analítico central de la disciplina.</p>
+<p>Para nuestra cadena, dos consecuencias precisas. La primera: <strong>el despotismo se reabsorbe</strong>. Lo que Montesquieu había convertido en casilla vuelve a ser una variante dentro de un análisis de la obediencia: el <em>sultanismo</em>, forma extrema del patrimonialismo en que el gobernante dispone del aparato administrativo como de su propiedad personal, sin trabas tradicionales efectivas. La categoría sobrevive, pero como subtipo de una teoría de la legitimidad, no como forma de régimen.</p>
+<p>La segunda: el criterio se vuelve <strong>sociológico y gradual</strong>. Los tipos son «puros», es decir, construcciones conceptuales que ningún caso histórico realiza enteramente; todo régimen real es una mezcla de ellos en proporciones variables. Con eso la clasificación deja de repartir regímenes en casillas excluyentes y empieza a <em>medir composiciones</em>. Es exactamente el movimiento que la ciencia política del siglo XX llevará hasta el final.</p>
+<p class="momento m-2">Qué conserva del eslabón anterior</p>
+<p>Conserva la ambición comparativa de toda la cadena y la atención a las condiciones de estabilidad de la obediencia.</p>
+<p class="momento m-3">Qué desplaza o rompe</p>
+<p>Sustituye el <strong>objeto</strong> —de las formas de gobierno a los tipos de dominación— y el <strong>criterio</strong> —del número, el interés o la soberanía, a la creencia en la legitimidad—. Después de Weber, la tipología clásica sobrevive como historia del pensamiento político, no como herramienta de análisis.</p>
+</div></details>
+</section>
+<section class="bloque bl-m" id="sinopsis" data-rot="Cuadro sinóptico">
+<div class="bloque-cab"><span class="marca">Aparato</span><h2>Cuadro sinóptico</h2></div>
+<p class="bloque-intro">La cadena leída por su variable decisiva: qué criterio emplea cada eslabón para distinguir un régimen de otro. Los saltos de esta columna son los verdaderos acontecimientos de la serie.</p>
+<p class="scroll-aviso">↔ La tabla se desplaza lateralmente</p>
+<div class="sinopsis-w"><table class="sin"><thead><tr><th>Eslabón</th><th>Criterio de clasificación</th><th>Formas resultantes</th><th>Qué conserva</th><th>Qué rompe</th></tr></thead><tbody>
+<tr><td>Heródoto</td><td>Número de titulares</td><td>3 (+ corrupción anexa)</td><td>—</td><td>Funda la comparación</td></tr>
+<tr><td>Platón</td><td>Número × sujeción a la ley</td><td>6 (democracia con un solo nombre)</td><td>La tríada</td><td>Añade el segundo criterio; ordena la caída</td></tr>
+<tr><td>Aristóteles</td><td>Número × interés al que sirve</td><td>6</td><td>La tabla de seis</td><td>Cambia el criterio; relativiza el número por la riqueza</td></tr>
+<tr><td>Polibio</td><td>Ciclo natural de degeneración</td><td>6 + la mixta</td><td>La sexpartición</td><td>Cierra la caída en rueda; la mezcla como remedio</td></tr>
+<tr><td>Cicerón</td><td>Acuerdo de derecho (consenso iuris)</td><td>3 + genus quartum</td><td>El ciclo y la mixta</td><td>Juridifica: sin derecho no hay república</td></tr>
+<tr><td>Moerbeke · Tomás · Marsilio</td><td>Origen de la autoridad</td><td>3 + la mixta</td><td>El texto aristotélico</td><td>Introduce la pregunta por quién instituye</td></tr>
+<tr><td>Maquiavelo</td><td>Capacidad de durar y expandirse</td><td>2 operativas (repúblicas / principados)</td><td>El ciclo polibiano</td><td>El conflicto como fuente de libertad</td></tr>
+<tr><td>Bodino</td><td>Dónde reside la soberanía</td><td>3</td><td>La tríada</td><td>Niega la mixta; separa Estado y gobierno</td></tr>
+<tr><td>Hobbes</td><td>Dónde reside el representante</td><td>3</td><td>La tríada de Bodino</td><td>Suprime las formas desviadas</td></tr>
+<tr><td>Harrington</td><td>Distribución de la propiedad</td><td>3 + la república mixta</td><td>La mixta</td><td>Base material; imperio de las leyes</td></tr>
+<tr><td>Montesquieu</td><td>Naturaleza + principio</td><td>3 (república, monarquía, despotismo)</td><td>La tríada; la corrupción</td><td>El despotismo como forma; separación de poderes</td></tr>
+<tr><td>Rousseau</td><td>Titular de la soberanía / nº de magistrados</td><td>3 de gobierno; ninguna de soberanía</td><td>La tríada, rebajada</td><td>Desacopla soberanía y gobierno</td></tr>
+<tr><td>Madison</td><td>Diseño de la contención recíproca</td><td>República representativa extensa</td><td>La mixta funcional</td><td>Sustituye la tipología por ingeniería</td></tr>
+<tr><td>Weber</td><td>Fundamento de la legitimidad</td><td>3 tipos puros de dominación</td><td>La ambición comparativa</td><td>Cambia el objeto: dominación, no forma</td></tr>
+</tbody></table></div></section>
+<section class="bloque bl-c" id="argumento" data-rot="El argumento">
+<div class="bloque-cab"><span class="marca">Aparato</span><h2>De modo de ejercicio a casilla de clasificación</h2></div>
+<p class="bloque-intro">Lo que la cadena permite ver cuando se la lee entera: la historia de una conversión conceptual y de sus costes.</p>
+<details class="sec sec-c" id="arg-1" open><summary><span class="num">⌗</span><span class="t">El argumento</span><span class="chev">›</span></summary><div class="cuerpo">
+<p class="momento m-1">La conversión</p>
+<p>En Aristóteles, lo <em>despótico</em> no es una forma de gobierno sino un <strong>modo de mandar</strong>: el del amo sobre el esclavo, caracterizado por ejercerse en interés exclusivo de quien manda y sobre quien no tiene parte en la deliberación. La casilla de la tabla la ocupa la tiranía; lo despótico <em>califica un ejercicio</em>, y por eso puede predicarse de monarquías legales y hereditarias sin dejar de ser una acusación. La misma estructura persiste en Locke —la tiranía es el ejercicio del poder más allá del derecho— y sobrevive incluso en Hobbes, que conserva el dominio despótico como <em>modo de adquisición</em> y no como forma.</p>
+<p>Montesquieu invierte la relación. Al hacer del despotismo una de las tres naturalezas de gobierno —con su principio, su educación, su régimen de propiedad y su clima—, convierte lo que era un <em>adjetivo del ejercicio</em> en un <strong>sustantivo de régimen</strong>. La ganancia es evidente: por primera vez el poder sin freno tiene estatuto teórico propio y no queda disuelto en la tiranía como accidente de la monarquía. Pero la operación tuvo tres costes, y los tres siguen operando.</p>
+<p class="momento m-2">Los tres costes</p>
+<p><strong>Un coste empírico.</strong> Una casilla necesita un referente que la llene por entero, y la teoría lo tomó de los relatos de viajeros: el «despotismo oriental» quedó incorporado a la tabla como el caso ejemplar de una forma, y la investigación posterior tuvo que desmontarlo caso por caso —China, el mundo otomano, la India mogol— sin conseguir que la categoría se desprendiera de su origen.</p>
+<p><strong>Un coste analítico.</strong> Al volverse casilla, el despotismo pasó a ser algo que se tiene o no se tiene: un régimen es despótico o no lo es. Se perdió con ello la capacidad de medir <em>grados de descontención</em> dentro de regímenes que no son despóticos —exactamente lo que se necesita para describir la despotización de una democracia, que avanza freno por freno y órgano por órgano sin consumarse nunca en un cambio de casilla—.</p>
+<p><strong>Un coste normativo.</strong> La crítica del poder sin freno quedó atada a la denuncia de un tipo de régimen ajeno y remoto, en lugar de operar como advertencia interna sobre el propio. El espejo se volvió ventana.</p>
+<p class="momento m-3">El eje que la tabla absorbió</p>
+<p>Lo que la cadena muestra es que el eje perdido no es una invención contemporánea: estaba en Aristóteles como modo de mando, en Cicerón como ausencia del acuerdo de derecho que constituye al pueblo, en Locke como ejercicio del poder más allá del derecho, en Harrington como reconcentración de la propiedad que ninguna forma resiste. Y estaba, señaladamente, <em>en el propio Montesquieu</em>: la máxima del libro XI —todo hombre que tiene poder tiende a abusar de él y avanza hasta que encuentra límites— enuncia una tendencia universal <strong>del ejercicio</strong>, no una propiedad de una casilla. Es una afirmación sobre todos los gobiernos, no sobre uno.</p>
+<p>De ahí la conclusión que la serie sostiene. La tipología, al absorber el despotismo, guardó la casilla y perdió el eje; y toda la historia posterior —Rousseau desacoplando soberanía y gobierno, Madison sustituyendo la forma correcta por el mecanismo de contención, Weber reemplazando las formas por grados de legitimidad, la ciencia política contemporánea midiendo restricciones sobre el ejecutivo en series continuas— puede leerse como el largo trabajo de <strong>recuperar el eje sin renunciar a la clasificación</strong>. Recuperarlo no exige abandonar la tabla: exige leerla como lo que la cadena revela que siempre fue, un instrumento de segundo orden, subordinado a la pregunta por la contención.</p>
+<p class="momento m-4">Lo que queda en disputa</p>
+<p>Dos objeciones merecen quedar consignadas. La primera sostiene que la casilla de Montesquieu no fue una pérdida sino una precisión necesaria: sin un tipo autónomo, el poder sin freno se confunde con la tiranía y queda reducido a un vicio de la monarquía, incapaz de nombrar estructuras enteras. La segunda, de signo opuesto, sostiene que el eje del ejercicio, llevado al extremo, disuelve toda distinción de régimen: si todo gobierno tiende a abusar y la diferencia es de grado, se pierde la capacidad de decir que unos órdenes son categóricamente distintos de otros, y la crítica se vuelve indiscriminada. La posición que aquí se defiende —que los dos ejes son complementarios y que el error fue subordinar el segundo al primero en lugar de sostenerlos juntos— tiene que responder a ambas.</p>
+</div></details></section>
+<section class="bloque bl-f" id="coda" data-rot="Coda">
+<div class="bloque-cab"><span class="marca">Aparato</span><h2>Coda: la casilla se vuelve escala</h2></div>
+<p class="bloque-intro">Después de Weber la tipología clásica deja de ser el instrumento central, pero el problema que la originó no desaparece: se reformula como medición.</p>
+<ul class="coda">
+<li><span class="f">1819 · Constant</span><span>La distinción entre la libertad de los antiguos y la de los modernos vuelve a poner el problema de la forma de gobierno bajo la pregunta por la esfera protegida frente al poder, cualquiera que sea su titular.</span></li>
+<li><span class="f">1964–1975 · Linz</span><span>El autoritarismo se define como categoría propia —pluralismo limitado, mentalidades en lugar de ideologías, movilización baja— entre la democracia y el totalitarismo, y el sultanismo weberiano se recupera como tipo específico.</span></li>
+<li><span class="f">1971 · Dahl</span><span>La poliarquía sustituye la casilla por dos dimensiones continuas: contestación pública e inclusión participativa. Un régimen ya no <em>es</em> o <em>no es</em>: puntúa.</span></li>
+<li><span class="f">Desde 2000 · Medición</span><span>Los índices comparados —Polity, V-Dem y sus sucesores— operacionalizan la contención en escalas: restricciones legislativas y judiciales sobre el ejecutivo, rendición de cuentas horizontal y vertical, respeto efectivo de los límites. La tabla se ha convertido en una serie temporal.</span></li>
+</ul>
+<p style="font-size:.92rem;color:var(--tinta-suave)">El movimiento tiene una consecuencia que cierra el círculo de este recorrido: cuando la clasificación se vuelve escala, lo que se está midiendo es exactamente el eje que la tabla había absorbido —cuánta contención efectiva soporta el poder—. La ciencia política contemporánea no ha vuelto a la casilla de Montesquieu: ha vuelto, sin nombrarlo, al modo de ejercicio de Aristóteles.</p>
+</section>
+<section class="bloque bl-m" id="fuentes" data-rot="Fuentes y lecturas">
+<div class="bloque-cab"><span class="marca">Aparato</span><h2>Fuentes y lecturas</h2></div>
+<p class="bloque-intro">Ediciones castellanas de referencia de cada eslabón y bibliografía de apoyo para la serie en su conjunto.</p>
+<div class="biblio">
+<h3 class="grupo">Fuentes primarias en edición castellana de referencia</h3>
+<div class="entrada-b"><span class="tag tag-f">Fuente</span><span><span class="vc">Heródoto</span>, <em>Historias</em>, trad. de Carlos Schrader, Madrid, Gredos (Biblioteca Clásica Gredos), 1977–1989, 5 vols.</span></div>
+<div class="entrada-b"><span class="tag tag-f">Fuente</span><span><span class="vc">Platón</span>, <em>Diálogos IV. República</em>, trad. de Conrado Eggers Lan, Madrid, Gredos, 1986; <em>Diálogos V. Político</em>, trad. de M.ª Isabel Santa Cruz, Madrid, Gredos, 1988; <em>Diálogos VIII–IX. Leyes</em>, trad. de Francisco Lisi, Madrid, Gredos, 1999.</span></div>
+<div class="entrada-b"><span class="tag tag-f">Fuente</span><span><span class="vc">Aristóteles</span>, <em>Política</em>, trad. de Manuela García Valdés, Madrid, Gredos (Biblioteca Clásica Gredos), 1988; ed. bilingüe de Julián Marías y María Araujo, Madrid, CEPC.</span></div>
+<div class="entrada-b"><span class="tag tag-f">Fuente</span><span><span class="vc">Polibio</span>, <em>Historias</em>, trad. de Manuel Balasch Recort, Madrid, Gredos (Biblioteca Clásica Gredos), 1981–1983.</span></div>
+<div class="entrada-b"><span class="tag tag-f">Fuente</span><span><span class="vc">Cicerón</span>, <em>Sobre la república</em>, trad. de Álvaro d'Ors, Madrid, Gredos (Biblioteca Clásica Gredos), 1984.</span></div>
+<div class="entrada-b"><span class="tag tag-f">Fuente</span><span><span class="vc">Tomás de Aquino</span>, <em>La monarquía</em>, ed. y trad. de Laureano Robles y Ángel Chueca, Madrid, Tecnos, 1989.</span></div>
+<div class="entrada-b"><span class="tag tag-f">Fuente</span><span><span class="vc">Marsilio de Padua</span>, <em>El defensor de la paz</em>, trad. de Luis Martínez Gómez, Madrid, Tecnos, 1989.</span></div>
+<div class="entrada-b"><span class="tag tag-f">Fuente</span><span><span class="vc">Maquiavelo, Nicolás</span>, <em>Discursos sobre la primera década de Tito Livio</em>, trad. de Ana Martínez Arancón, Madrid, Alianza, 1987.</span></div>
+<div class="entrada-b"><span class="tag tag-f">Fuente</span><span><span class="vc">Bodin, Jean</span>, <em>Los seis libros de la República</em>, selección y trad. de Pedro Bravo Gala, Madrid, Tecnos, 1985.</span></div>
+<div class="entrada-b"><span class="tag tag-f">Fuente</span><span><span class="vc">Hobbes, Thomas</span>, <em>Leviatán</em>, trad. de Manuel Sánchez Sarto, México, FCE, 1940; trad. de Carlos Mellizo, Madrid, Alianza, 1989.</span></div>
+<div class="entrada-b"><span class="tag tag-f">Fuente</span><span><span class="vc">Harrington, James</span>, <em>La República de Océana</em>, trad. de Enrique Díez-Canedo, México, FCE, 1987.</span></div>
+<div class="entrada-b"><span class="tag tag-f">Fuente</span><span><span class="vc">Montesquieu</span>, <em>Del espíritu de las leyes</em>, trad. de Mercedes Blázquez y Pedro de Vega, Madrid, Tecnos, 1972.</span></div>
+<div class="entrada-b"><span class="tag tag-f">Fuente</span><span><span class="vc">Rousseau, Jean-Jacques</span>, <em>Del contrato social</em>, trad. de Mauro Armiño, Madrid, Alianza; ed. de María José Villaverde, Madrid, Tecnos.</span></div>
+<div class="entrada-b"><span class="tag tag-f">Fuente</span><span><span class="vc">Hamilton, Madison y Jay</span>, <em>El Federalista</em>, trad. de Gustavo R. Velasco, México, FCE, 1943.</span></div>
+<div class="entrada-b"><span class="tag tag-f">Fuente</span><span><span class="vc">Weber, Max</span>, <em>Economía y sociedad</em>, trad. de José Medina Echavarría <em>et al.</em>, México, FCE, 1944; nueva ed. de Joaquín Abellán, México, FCE, 2014.</span></div>
+<h3 class="grupo">Lecturas de apoyo sobre la cadena y sus eslabones</h3>
+<div class="entrada-b"><span class="tag tag-l">Lectura</span><span><span class="vc">Bobbio, Norberto</span>, <em>La teoría de las formas de gobierno en la historia del pensamiento político</em>, México, FCE, 1987. La exposición de conjunto de referencia para esta secuencia.</span></div>
+<div class="entrada-b"><span class="tag tag-l">Lectura</span><span><span class="vc">Skinner, Quentin</span>, <em>Los fundamentos del pensamiento político moderno</em>, México, FCE, 1985–1986, 2 vols., para el tramo Marsilio–Maquiavelo–Bodino.</span></div>
+<div class="entrada-b"><span class="tag tag-l">Lectura</span><span><span class="vc">Pocock, J. G. A.</span>, <em>El momento maquiavélico</em>, Madrid, Tecnos, 2002, para la transmisión del republicanismo clásico hasta Harrington y la América revolucionaria.</span></div>
+<div class="entrada-b"><span class="tag tag-l">Lectura</span><span><span class="vc">Koebner, Richard</span>, «Despot and Despotism: Vicissitudes of a Political Term», <em>Journal of the Warburg and Courtauld Institutes</em>, vol. 14, 1951, para la historia del término que este recorrido sigue.</span></div>
+<div class="entrada-b"><span class="tag tag-l">Lectura</span><span><span class="vc">Richter, Melvin</span>, <em>The History of Political and Social Concepts</em>, Nueva York, Oxford University Press, 1995, para el método de la historia conceptual aplicado a esta serie.</span></div>
+<div class="entrada-b"><span class="tag tag-l">Lectura</span><span><span class="vc">Manin, Bernard</span>, <em>Los principios del gobierno representativo</em>, Madrid, Alianza, 1998, para el tramo Montesquieu–Rousseau–Madison y el par sorteo/elección.</span></div>
+<div class="entrada-b"><span class="tag tag-l">Lectura</span><span><span class="vc">Linz, Juan J.</span>, <em>Sistemas totalitarios y regímenes autoritarios</em>, Madrid, CEPC, 2009, para la coda del siglo XX.</span></div>
+<div class="entrada-b"><span class="tag tag-l">Lectura</span><span><span class="vc">Dahl, Robert A.</span>, <em>La poliarquía. Participación y oposición</em>, Madrid, Tecnos, 1989, para la conversión de la casilla en escala.</span></div>
+</div></section>
+<footer class="colofon">Genealogía de la teoría occidental de las formas de gobierno · Luis Felipe Rosas Ibarra</footer>
+<script>
+(function(){
+  /* botón de plegado en cada sección */
+  document.querySelectorAll('details.sec').forEach(function(d){
+    var cu=d.querySelector('.cuerpo');
+    if(!cu || cu.querySelector('.plegar')) return;
+    var w=document.createElement('div'); w.className='plegar-w';
+    var b=document.createElement('button');
+    b.type='button'; b.className='plegar'; b.textContent='^';
+    b.setAttribute('aria-label','Plegar esta sección'); b.title='Plegar esta sección';
+    w.appendChild(b); cu.appendChild(w);
+  });
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.plegar'); if(!b) return;
+    var d=b.closest('details.sec'); if(!d) return;
+    d.open=false;
+    var s=d.querySelector('summary'); if(!s) return;
+    requestAnimationFrame(function(){
+      var r=s.getBoundingClientRect();
+      if(r.top<64||r.top>innerHeight-60) d.scrollIntoView({block:'start'});
+    });
+  });
+  /* navegación desde el diagrama y desde el índice */
+  function irA(id){
+    var d=document.getElementById(id); if(!d) return;
+    if(d.tagName==='DETAILS') d.open=true;
+    d.scrollIntoView({block:'start'});
+  }
+  document.addEventListener('click',function(e){
+    var it=e.target.closest('.cad-item'); if(it){ irA(it.dataset.ir); return; }
+    var a=e.target.closest('a[href^="#"]');
+    if(a){ var id=a.getAttribute('href').slice(1);
+           var d=document.getElementById(id);
+           if(d && d.tagName==='DETAILS'){ d.open=true; } }
+  });
+  if(location.hash){ setTimeout(function(){ irA(location.hash.slice(1)); },60); }
+
+  /* glosas emergentes */
+  var tip=document.createElement('div'); tip.id='tip'; document.body.appendChild(tip);
+  var tHide=null, tactil=false;
+  document.addEventListener('touchstart',function(){tactil=true;},{passive:true});
+  function show(el){
+    clearTimeout(tHide);
+    var g=el.dataset.g; if(!g) return;
+    tip.innerHTML='<span class="lg">'+(el.dataset.l||'lengua')+'</span>'+g;
+    tip.className='on';
+    var r=el.getBoundingClientRect(), t=tip.getBoundingClientRect(), m=8;
+    var x=Math.max(m,Math.min(r.left,innerWidth-t.width-m));
+    var y=r.top-t.height-m; if(y<m) y=r.bottom+m;
+    if(y+t.height>innerHeight-m) y=Math.max(m,innerHeight-t.height-m);
+    tip.style.left=x+'px'; tip.style.top=y+'px';
+  }
+  function hide(){clearTimeout(tHide); tip.className='';}
+  function hideSoon(){clearTimeout(tHide);tHide=setTimeout(function(){
+    var sel=document.getSelection();
+    if(sel&&!sel.isCollapsed&&tip.contains(sel.anchorNode)) return;
+    tip.className='';},260);}
+  document.addEventListener('mouseover',function(e){
+    if(e.target.closest('#tip')){clearTimeout(tHide);return;}
+    var g=e.target.closest('.gl'); if(g) show(g);});
+  document.addEventListener('mouseout',function(e){
+    if(tactil) return;
+    if(e.target.closest('.gl')||e.target.closest('#tip')) hideSoon();});
+  tip.addEventListener('mouseenter',function(){clearTimeout(tHide);});
+  tip.addEventListener('mouseleave',function(){if(!tactil) hideSoon();});
+  document.addEventListener('focusin',function(e){var g=e.target.closest('.gl'); if(g) show(g);});
+  document.addEventListener('focusout',function(e){if(!tactil&&e.target.closest('.gl')) hideSoon();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape') hide();});
+  document.addEventListener('click',function(e){
+    if(e.target.closest('#tip')||e.target.closest('.gl')) return; hide();});
+
+  /* ── buscador con navegación entre coincidencias (←/→) ── */
+  var caja=document.getElementById('buscar'),
+      cuenta=document.getElementById('cuenta'),
+      bprev=document.getElementById('bprev'),
+      bnext=document.getElementById('bnext');
+  var hits=[], cur=-1, lastQ='';
+  var scope=document.querySelectorAll('section.bloque, div.nota-lectura');
+
+  function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();}
+
+  function clearHits(){
+    hits.forEach(function(m){
+      var p=m.parentNode; if(!p) return;
+      p.replaceChild(document.createTextNode(m.textContent), m);
+      p.normalize();
+    });
+    hits=[]; cur=-1;
+  }
+
+  var SKIP={SCRIPT:1,STYLE:1,MARK:1,SELECT:1,OPTION:1,SVG:1,BUTTON:1};
+  function walkText(root, fn){
+    var w=document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode:function(n){
+        if(!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+        var p=n.parentNode;
+        while(p && p!==root){
+          if(SKIP[p.tagName]) return NodeFilter.FILTER_REJECT;
+          p=p.parentNode;
+        }
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var nodes=[], x; while((x=w.nextNode())) nodes.push(x);
+    nodes.forEach(fn);
+  }
+
+  function highlight(q){
+    var nq=norm(q); if(!nq) return;
+    scope.forEach(function(root){
+      walkText(root, function(node){
+        var text=node.nodeValue, ntext=norm(text);
+        var idx=ntext.indexOf(nq); if(idx<0) return;
+        var frag=document.createDocumentFragment(), last=0;
+        while(idx>=0){
+          if(idx>last) frag.appendChild(document.createTextNode(text.slice(last,idx)));
+          var mk=document.createElement('mark'); mk.className='hit';
+          mk.textContent=text.slice(idx, idx+q.length);
+          frag.appendChild(mk); hits.push(mk);
+          last=idx+q.length;
+          idx=ntext.indexOf(nq, last);
+        }
+        if(last<text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+        node.parentNode.replaceChild(frag, node);
+      });
+    });
+  }
+
+  function reveal(el){
+    var n=el; while(n && n!==document.body){
+      if(n.tagName==='DETAILS') n.open=true;
+      n=n.parentNode;
+    }
+  }
+  function goTo(i){
+    if(!hits.length) return;
+    cur=((i%hits.length)+hits.length)%hits.length;
+    hits.forEach(function(m){m.classList.remove('act');});
+    var m=hits[cur]; m.classList.add('act');
+    reveal(m);
+    m.scrollIntoView({block:'center',behavior:'smooth'});
+    updateCount();
+  }
+  function updateCount(){
+    if(!hits.length){cuenta.textContent = caja.value.trim().length>=2 ? '0' : '';}
+    else cuenta.textContent=(cur+1)+' / '+hits.length;
+    var none=!hits.length;
+    bprev.disabled=none; bnext.disabled=none;
+  }
+  function run(){
+    var q=caja.value.trim();
+    if(q===lastQ) return; lastQ=q;
+    clearHits();
+    if(q.length<2){updateCount(); return;}
+    highlight(q);
+    updateCount();
+    if(hits.length) goTo(0);
+  }
+  if(caja){
+    var tmr;
+    caja.addEventListener('input',function(){clearTimeout(tmr); tmr=setTimeout(run,200);});
+    caja.addEventListener('keydown',function(e){
+      if(e.key==='Enter'){e.preventDefault(); if(hits.length) goTo(cur+(e.shiftKey?-1:1)); else run();}
+    });
+  }
+  if(bprev) bprev.addEventListener('click',function(){goTo(cur-1);});
+  if(bnext) bnext.addEventListener('click',function(){goTo(cur+1);});
+
+  /* rótulo del eslabón en curso */
+  var actual=document.getElementById('actual');
+  if('IntersectionObserver' in window && actual){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){
+      if(en.isIntersecting && en.target.dataset.rot) actual.textContent=en.target.dataset.rot;});
+    },{rootMargin:'-40% 0px -50% 0px'});
+    document.querySelectorAll('[data-rot]').forEach(function(a){io.observe(a);});
+  }
+})();
+</script>
+</body>
+</html>
